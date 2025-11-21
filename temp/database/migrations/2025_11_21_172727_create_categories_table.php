@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('icon', 50)->nullable();
             $table->text('description')->nullable();
             $table->timestamps();
-            
+
             $table->index('user_id');
         });
     }

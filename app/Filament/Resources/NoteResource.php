@@ -6,10 +6,11 @@ use App\Filament\Resources\NoteResource\Pages;
 use App\Models\Category;
 use App\Models\Note;
 use App\Models\Tag;
-use Filament\Forms;
+use Filament\Actions;
+use Filament\Forms\Components as FormComponents;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
-use Filament\Schemas\Components as Components;
+use Filament\Schemas\Components;
 use Filament\Schemas\Schema;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -22,36 +23,46 @@ class NoteResource extends Resource
 {
     protected static ?string $model = Note::class;
 
-    protected static ?string $navigationLabel = 'Заметки';
+    public static function getNavigationLabel(): string
+    {
+        return __('filament.notes_navigation_label');
+    }
 
-    protected static ?string $modelLabel = 'заметку';
+    public static function getModelLabel(): string
+    {
+        return __('filament.note_model_label');
+    }
 
-    protected static ?string $pluralModelLabel = 'Заметки';
+    public static function getPluralModelLabel(): string
+    {
+        return __('filament.notes_plural_label');
+    }
 
     public static function form(Schema $schema): Schema
     {
         return $schema
             ->components([
-                Components\Section::make('Основная информация')
+                Components\Section::make(__('filament.main_info_section'))
                     ->schema([
-                        Components\TextInput::make('title')
-                            ->label('Заголовок')
+                        FormComponents\TextInput::make('title')
+                            ->label(__('filament.note_title_label'))
                             ->required()
                             ->maxLength(255)
-                            ->placeholder('Введите название заметки...')
+                            ->placeholder(__('filament.note_title_placeholder'))
                             ->live(onBlur: true)
                             ->columnSpanFull(),
 
-                        Components\RichEditor::make('content')
-                            ->label('Содержимое')
-                            ->placeholder('Начните писать вашу заметку...')
+                        FormComponents\RichEditor::make('content')
+                            ->label(__('filament.note_content_label'))
+                            ->placeholder(__('filament.note_content_placeholder'))
                             ->toolbarButtons([
                                 'bold',
                                 'italic',
                                 'underline',
                                 'strike',
                                 'link',
-                                'heading',
+                                'h2',
+                                'h3',
                                 'bulletList',
                                 'orderedList',
                                 'blockquote',
@@ -61,76 +72,77 @@ class NoteResource extends Resource
                             ])
                             ->fileAttachmentsDisk('public')
                             ->fileAttachmentsDirectory('notes-attachments')
-                            ->minHeight('300px')
                             ->columnSpanFull(),
                     ]),
 
-                Components\Section::make('Организация')
+                Components\Section::make(__('filament.organization_section'))
                     ->schema([
-                        Components\Select::make('category_id')
-                            ->label('Категория')
+                        FormComponents\Select::make('category_id')
+                            ->label(__('filament.note_category_label'))
                             ->relationship('category', 'name', fn (Builder $query) => $query->where('user_id', auth()->id()))
                             ->searchable()
                             ->preload()
-                            ->placeholder('Выберите категорию')
+                            ->placeholder(__('filament.note_category_placeholder'))
                             ->getOptionLabelFromRecordUsing(fn (Category $record) => new HtmlString(
-                                '<span style="display: inline-flex; align-items: center; gap: 0.5rem;">' .
-                                '<span style="width: 12px; height: 12px; border-radius: 50%; background-color: ' . e($record->color) . '; display: inline-block;"></span>' .
-                                '<span>' . e($record->name) . '</span>' .
+                                '<span style="display: inline-flex; align-items: center; gap: 0.5rem;">'.
+                                '<span style="width: 12px; height: 12px; border-radius: 50%; background-color: '.e($record->color).'; display: inline-block;"></span>'.
+                                '<span>'.e($record->name).'</span>'.
                                 '</span>'
                             ))
                             ->createOptionForm([
-                                Components\TextInput::make('name')
-                                    ->label('Название')
+                                FormComponents\TextInput::make('name')
+                                    ->label(__('filament.category_name_label'))
                                     ->required()
                                     ->maxLength(100),
-                                Components\ColorPicker::make('color')
-                                    ->label('Цвет')
+                                FormComponents\ColorPicker::make('color')
+                                    ->label(__('filament.category_color_label'))
                                     ->default('#3b82f6')
                                     ->required(),
                             ])
                             ->createOptionUsing(function (array $data): int {
                                 $data['user_id'] = auth()->id();
+
                                 return Category::create($data)->id;
                             }),
 
-                        Components\Select::make('tags')
-                            ->label('Теги')
+                        FormComponents\Select::make('tags')
+                            ->label(__('filament.note_tags_label'))
                             ->relationship('tags', 'name', fn (Builder $query) => $query->where('user_id', auth()->id()))
                             ->multiple()
                             ->searchable()
                             ->preload()
-                            ->placeholder('Выберите или создайте теги')
+                            ->placeholder(__('filament.note_tags_placeholder'))
                             ->createOptionForm([
-                                Components\TextInput::make('name')
-                                    ->label('Название')
+                                FormComponents\TextInput::make('name')
+                                    ->label(__('filament.tag_name_label'))
                                     ->required()
                                     ->maxLength(50),
                             ])
                             ->createOptionUsing(function (array $data): int {
                                 $data['user_id'] = auth()->id();
                                 $data['slug'] = Str::slug($data['name']);
+
                                 return Tag::create($data)->id;
                             }),
                     ])
                     ->columns(2),
 
-                Components\Section::make('Настройки')
+                Components\Section::make(__('filament.settings_section'))
                     ->schema([
-                        Components\Toggle::make('is_pinned')
-                            ->label('Закрепить заметку')
+                        FormComponents\Toggle::make('is_pinned')
+                            ->label(__('filament.pin_note_label'))
                             ->default(false)
-                            ->helperText('Закрепленные заметки всегда наверху списка'),
+                            ->helperText(__('filament.pin_note_helper')),
 
-                        Components\Toggle::make('is_favorite')
-                            ->label('Добавить в избранное')
+                        FormComponents\Toggle::make('is_favorite')
+                            ->label(__('filament.favorite_note_label'))
                             ->default(false)
-                            ->helperText('Быстрый доступ к важным заметкам'),
+                            ->helperText(__('filament.favorite_note_helper')),
 
-                        Components\Toggle::make('is_archived')
-                            ->label('Архивировать')
+                        FormComponents\Toggle::make('is_archived')
+                            ->label(__('filament.archive_note_label'))
                             ->default(false)
-                            ->helperText('Архивированные заметки скрыты из основного списка')
+                            ->helperText(__('filament.archive_note_helper'))
                             ->live()
                             ->afterStateUpdated(function ($state, callable $set) {
                                 if ($state) {
@@ -140,26 +152,26 @@ class NoteResource extends Resource
                                 }
                             }),
 
-                        Components\DateTimePicker::make('reminder_at')
-                            ->label('Напоминание')
-                            ->placeholder('Установить напоминание')
+                        FormComponents\DateTimePicker::make('reminder_at')
+                            ->label(__('filament.reminder_note_label'))
+                            ->placeholder(__('filament.reminder_note_placeholder'))
                             ->minDate(now())
                             ->native(false),
                     ])
                     ->columns(3),
 
-                Components\Section::make('Статистика')
+                Components\Section::make(__('filament.statistics_section'))
                     ->schema([
-                        Components\Placeholder::make('views_count')
-                            ->label('Просмотров')
+                        FormComponents\Placeholder::make('views_count')
+                            ->label(__('filament.views_count_label'))
                             ->content(fn (?Note $record): string => $record ? (string) $record->views_count : '0'),
 
-                        Components\Placeholder::make('created_at')
-                            ->label('Создана')
+                        FormComponents\Placeholder::make('created_at')
+                            ->label(__('filament.note_created_label'))
                             ->content(fn (?Note $record): string => $record ? $record->created_at->format('d.m.Y H:i') : '-'),
 
-                        Components\Placeholder::make('updated_at')
-                            ->label('Обновлена')
+                        FormComponents\Placeholder::make('updated_at')
+                            ->label(__('filament.note_updated_label'))
                             ->content(fn (?Note $record): string => $record ? $record->updated_at->format('d.m.Y H:i') : '-'),
                     ])
                     ->columns(3)
@@ -172,7 +184,7 @@ class NoteResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('title')
-                    ->label('Заголовок')
+                    ->label(__('filament.note_title_label'))
                     ->searchable()
                     ->sortable()
                     ->weight('medium')
@@ -186,62 +198,68 @@ class NoteResource extends Resource
                         if ($record->is_favorite) {
                             $icons .= '<x-icon name="heroicon-o-star" class="inline-block w-4 h-4 text-yellow-500" /> ';
                         }
-                        return new HtmlString($icons . e($state));
+
+                        return new HtmlString($icons.e($state));
                     }),
 
                 Tables\Columns\TextColumn::make('category.name')
-                    ->label('Категория')
+                    ->label(__('filament.note_category_label'))
                     ->sortable()
                     ->toggleable()
                     ->badge()
-                    ->getStateUsing(fn (Note $record): string => $record->category ? $record->category->name : 'Без категории')
-                    ->color(fn (Note $record): string|array =>
-                        $record->category
+                    ->getStateUsing(fn (Note $record): string => $record->category ? $record->category->name : __('filament.no_category'))
+                    ->color(fn (Note $record): string|array => $record->category
                             ? $record->category->color
                             : 'gray'
                     ),
 
                 Tables\Columns\TextColumn::make('tags.name')
-                    ->label('Теги')
+                    ->label(__('filament.note_tags_label'))
                     ->badge()
                     ->separator(',')
                     ->limit(3)
-                    ->limitedRemainingText()
                     ->toggleable(),
 
                 Tables\Columns\TextColumn::make('status')
-                    ->label('Статус')
+                    ->label(__('filament.note_status_label'))
                     ->sortable()
                     ->badge()
                     ->getStateUsing(function (Note $record): string {
-                        if ($record->is_archived) return 'Архивирована';
-                        if ($record->is_pinned) return 'Закреплена';
-                        if ($record->is_favorite) return 'Избранная';
-                        return 'Активная';
+                        if ($record->is_archived) {
+                            return __('filament.status_archived');
+                        }
+                        if ($record->is_pinned) {
+                            return __('filament.status_pinned');
+                        }
+                        if ($record->is_favorite) {
+                            return __('filament.status_favorite');
+                        }
+
+                        return __('filament.status_active');
                     })
                     ->color(fn (string $state): string => match ($state) {
-                        'Активная' => 'success',
-                        'Архивирована' => 'gray',
-                        'Закреплена' => 'info',
-                        'Избранная' => 'warning',
+                        __('filament.status_active') => 'success',
+                        __('filament.status_archived') => 'gray',
+                        __('filament.status_pinned') => 'info',
+                        __('filament.status_favorite') => 'warning',
                         default => 'gray',
                     }),
 
                 Tables\Columns\TextColumn::make('views_count')
-                    ->label('Просмотров')
+                    ->label(__('filament.views_count_label'))
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->icon('heroicon-o-eye'),
 
                 Tables\Columns\TextColumn::make('created_at')
-                    ->label('Создана')
+                    ->label(__('filament.note_created_label'))
                     ->dateTime('d.m.Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: false),
             ])
             ->filters([
                 Tables\Filters\SelectFilter::make('category_id')
-                    ->label('Категория')
+                    ->label(__('filament.note_category_label'))
                     ->options(function () {
                         $categories = Category::where('user_id', auth()->id())
                             ->withCount('notes')
@@ -256,58 +274,60 @@ class NoteResource extends Resource
                             ->whereNull('category_id')
                             ->count();
 
-                        return ['no_category' => "Без категории ({$noCategoryCount})"] + $categories;
+                        return ['no_category' => __('filament.no_category')." ({$noCategoryCount})"] + $categories;
                     })
                     ->query(function (Builder $query, array $data) {
                         if (isset($data['value'])) {
                             if ($data['value'] === 'no_category') {
                                 return $query->whereNull('category_id');
                             }
+
                             return $query->where('category_id', $data['value']);
                         }
+
                         return $query;
                     })
                     ->searchable()
                     ->native(false)
-                    ->indicator('Категория'),
+                    ->indicator(__('filament.note_category_label')),
 
                 Tables\Filters\SelectFilter::make('tags')
-                    ->label('Теги')
+                    ->label(__('filament.note_tags_label'))
                     ->relationship('tags', 'name', fn (Builder $query) => $query->where('user_id', auth()->id()))
                     ->multiple()
                     ->searchable()
                     ->preload()
-                    ->indicator('Теги'),
+                    ->indicator(__('filament.tags_indicator')),
 
                 Tables\Filters\Filter::make('is_pinned')
-                    ->label('Закрепленные')
+                    ->label(__('filament.pinned_filter'))
                     ->query(fn (Builder $query): Builder => $query->where('is_pinned', true))
                     ->toggle(),
 
                 Tables\Filters\Filter::make('is_favorite')
-                    ->label('Избранные')
+                    ->label(__('filament.favorites_filter'))
                     ->query(fn (Builder $query): Builder => $query->where('is_favorite', true))
                     ->toggle(),
 
                 Tables\Filters\Filter::make('is_archived')
-                    ->label('Архивированные')
+                    ->label(__('filament.archived_filter'))
                     ->query(fn (Builder $query): Builder => $query->where('is_archived', true))
                     ->toggle()
                     ->default(false),
 
                 Tables\Filters\Filter::make('has_reminder')
-                    ->label('С напоминаниями')
+                    ->label(__('filament.with_reminders_filter'))
                     ->query(fn (Builder $query): Builder => $query->whereNotNull('reminder_at'))
                     ->toggle(),
 
                 Tables\Filters\Filter::make('created_at')
                     ->form([
-                        Components\DatePicker::make('created_from')
-                            ->label('Создана от')
-                            ->placeholder('Выберите дату'),
-                        Components\DatePicker::make('created_until')
-                            ->label('Создана до')
-                            ->placeholder('Выберите дату'),
+                        FormComponents\DatePicker::make('created_from')
+                            ->label(__('filament.created_from_label'))
+                            ->placeholder(__('filament.pick_date_placeholder')),
+                        FormComponents\DatePicker::make('created_until')
+                            ->label(__('filament.created_until_label'))
+                            ->placeholder(__('filament.pick_date_placeholder')),
                     ])
                     ->query(function (Builder $query, array $data): Builder {
                         return $query
@@ -323,100 +343,94 @@ class NoteResource extends Resource
                     ->indicateUsing(function (array $data): array {
                         $indicators = [];
                         if ($data['created_from'] ?? null) {
-                            $indicators[] = 'Создана от ' . $data['created_from'];
+                            $indicators[] = __('filament.created_from_indicator').' '.$data['created_from'];
                         }
                         if ($data['created_until'] ?? null) {
-                            $indicators[] = 'Создана до ' . $data['created_until'];
+                            $indicators[] = __('filament.created_until_indicator').' '.$data['created_until'];
                         }
+
                         return $indicators;
                     }),
             ])
-            ->actions([
-                Tables\Actions\ViewAction::make()
-                    ->mutateRecordDataUsing(function (array $data, Note $record): array {
-                        $record->increment('views_count');
-                        return $data;
-                    }),
-                Tables\Actions\EditAction::make(),
+            ->recordActions([
+                Actions\ViewAction::make(),
+                Actions\EditAction::make(),
 
-                Tables\Actions\Action::make('toggle_pin')
-                    ->label(fn (Note $record): string => $record->is_pinned ? 'Открепить' : 'Закрепить')
+                Actions\Action::make('toggle_pin')
+                    ->label(fn (Note $record): string => $record->is_pinned ? __('filament.unpin_action') : __('filament.pin_action'))
                     ->icon('heroicon-o-paper-clip')
                     ->action(function (Note $record) {
-                        $record->update(['is_pinned' => !$record->is_pinned]);
+                        $record->update(['is_pinned' => ! $record->is_pinned]);
                         Notification::make()
-                            ->title($record->is_pinned ? 'Заметка закреплена' : 'Заметка откреплена')
+                            ->title($record->is_pinned ? __('filament.note_pinned_notification') : __('filament.note_unpinned_notification'))
                             ->success()
                             ->send();
                     }),
 
-                Tables\Actions\Action::make('toggle_favorite')
-                    ->label(fn (Note $record): string => $record->is_favorite ? 'Убрать из избранного' : 'В избранное')
+                Actions\Action::make('toggle_favorite')
+                    ->label(fn (Note $record): string => $record->is_favorite ? __('filament.remove_from_favorites_action') : __('filament.add_to_favorites_action'))
                     ->icon('heroicon-o-star')
                     ->action(function (Note $record) {
-                        $record->update(['is_favorite' => !$record->is_favorite]);
+                        $record->update(['is_favorite' => ! $record->is_favorite]);
                         Notification::make()
-                            ->title($record->is_favorite ? 'Добавлено в избранное' : 'Убрано из избранного')
+                            ->title($record->is_favorite ? __('filament.added_to_favorites_notification') : __('filament.removed_from_favorites_notification'))
                             ->success()
                             ->send();
                     }),
 
-                Tables\Actions\Action::make('toggle_archive')
-                    ->label(fn (Note $record): string => $record->is_archived ? 'Разархивировать' : 'Архивировать')
+                Actions\Action::make('toggle_archive')
+                    ->label(fn (Note $record): string => $record->is_archived ? __('filament.unarchive_action') : __('filament.archive_action'))
                     ->icon('heroicon-o-archive-box')
                     ->requiresConfirmation()
-                    ->modalHeading(fn (Note $record): string => $record->is_archived ? 'Разархивировать заметку?' : 'Архивировать заметку?')
+                    ->modalHeading(fn (Note $record): string => $record->is_archived ? __('filament.unarchive_note_heading') : __('filament.archive_note_heading'))
                     ->action(function (Note $record) {
-                        $newState = !$record->is_archived;
+                        $newState = ! $record->is_archived;
                         $record->update([
                             'is_archived' => $newState,
                             'archived_at' => $newState ? now() : null,
                         ]);
                         Notification::make()
-                            ->title($newState ? 'Заметка архивирована' : 'Заметка разархивирована')
+                            ->title($newState ? __('filament.note_archived_notification') : __('filament.note_unarchived_notification'))
                             ->success()
                             ->send();
                     }),
 
-                Tables\Actions\ReplicateAction::make()
-                    ->label('Дублировать')
-                    ->excludeAttributes(['views_count'])
-                    ->beforeReplicaSaved(function (Note $replica): void {
-                        $replica->title .= ' (копия)';
+                Actions\ReplicateAction::make()
+                    ->label(__('filament.duplicate_action'))
+                    ->excludeAttributes(['views_count', 'tags_count'])
+                    ->beforeReplicaSaved(function (Note $replica, Note $original): void {
+                        $replica->title .= __('filament.copy_suffix');
                         $replica->user_id = auth()->id();
                     })
-                    ->successNotificationTitle('Заметка продублирована')
-                    ->after(function (Note $replica) {
+                    ->after(function (Note $replica, Note $original) {
+                        $replica->tags()->sync($original->tags()->pluck('tags.id'));
+
                         Notification::make()
-                            ->title('Заметка продублирована')
-                            ->body('Вы можете сразу отредактировать её')
+                            ->title(__('filament.note_duplicated_notification'))
+                            ->body(__('filament.note_duplicated_body'))
                             ->success()
-                            ->actions([
-                                \Filament\Notifications\Actions\Action::make('edit')
-                                    ->label('Редактировать')
-                                    ->url(NoteResource::getUrl('edit', ['record' => $replica])),
-                            ])
                             ->send();
-                    }),
+                    })
+                    ->successNotificationTitle(__('filament.note_duplicated_notification')),
 
-                Tables\Actions\DeleteAction::make()
-                    ->modalHeading('Удалить заметку?')
-                    ->modalDescription('Вы сможете восстановить её из корзины')
-                    ->modalSubmitActionLabel('Да, удалить'),
+                Actions\DeleteAction::make()
+                    ->modalHeading(__('filament.delete_note_heading'))
+                    ->modalDescription(__('filament.delete_note_description'))
+                    ->modalSubmitActionLabel(__('filament.delete_note_submit')),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make()
-                        ->modalHeading('Удалить выбранные заметки?')
-                        ->modalDescription('Вы сможете восстановить их из корзины')
-                        ->modalSubmitActionLabel('Да, удалить'),
+            ->toolbarActions([
+                Actions\BulkActionGroup::make([
+                    Actions\DeleteBulkAction::make()
+                        ->modalHeading(__('filament.delete_notes_heading'))
+                        ->modalDescription(__('filament.delete_notes_description'))
+                        ->modalSubmitActionLabel(__('filament.delete_notes_submit')),
 
-                    Tables\Actions\BulkAction::make('change_category')
-                        ->label('Изменить категорию')
+                    Actions\BulkAction::make('change_category')
+                        ->label(__('filament.change_category_action'))
                         ->icon('heroicon-o-folder')
                         ->form([
-                            Components\Select::make('category_id')
-                                ->label('Категория')
+                            FormComponents\Select::make('category_id')
+                                ->label(__('filament.note_category_label'))
                                 ->options(fn () => Category::where('user_id', auth()->id())->pluck('name', 'id'))
                                 ->searchable()
                                 ->required(),
@@ -424,13 +438,13 @@ class NoteResource extends Resource
                         ->action(function (Collection $records, array $data) {
                             $records->each->update(['category_id' => $data['category_id']]);
                             Notification::make()
-                                ->title('Категория изменена для ' . $records->count() . ' заметок')
+                                ->title(__('filament.category_changed_notification').' '.$records->count().' '.__('filament.notes_suffix'))
                                 ->success()
                                 ->send();
                         }),
 
-                    Tables\Actions\BulkAction::make('archive')
-                        ->label('Архивировать')
+                    Actions\BulkAction::make('archive')
+                        ->label(__('filament.archive_bulk_action'))
                         ->icon('heroicon-o-archive-box')
                         ->requiresConfirmation()
                         ->action(function (Collection $records) {
@@ -439,18 +453,18 @@ class NoteResource extends Resource
                                 'archived_at' => now(),
                             ]);
                             Notification::make()
-                                ->title('Архивировано ' . $records->count() . ' заметок')
+                                ->title(__('filament.archived_notification').' '.$records->count().' '.__('filament.notes_suffix'))
                                 ->success()
                                 ->send();
                         }),
 
-                    Tables\Actions\BulkAction::make('pin')
-                        ->label('Закрепить')
+                    Actions\BulkAction::make('pin')
+                        ->label(__('filament.pin_bulk_action'))
                         ->icon('heroicon-o-paper-clip')
                         ->action(function (Collection $records) {
                             $records->each->update(['is_pinned' => true]);
                             Notification::make()
-                                ->title('Закреплено ' . $records->count() . ' заметок')
+                                ->title(__('filament.pinned_notification').' '.$records->count().' '.__('filament.notes_suffix'))
                                 ->success()
                                 ->send();
                         }),
@@ -486,4 +500,3 @@ class NoteResource extends Resource
         return parent::getEloquentQuery()->where('user_id', auth()->id());
     }
 }
-

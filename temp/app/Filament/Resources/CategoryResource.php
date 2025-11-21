@@ -4,9 +4,8 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\CategoryResource\Pages;
 use App\Models\Category;
-use Filament\Forms;
 use Filament\Resources\Resource;
-use Filament\Schemas\Components as Components;
+use Filament\Schemas\Components;
 use Filament\Schemas\Schema;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -97,7 +96,8 @@ class CategoryResource extends Resource
                     ->description(fn (Category $record): ?string => $record->description)
                     ->formatStateUsing(function ($state, Category $record) {
                         $icon = $record->icon ? "<x-icon name='{$record->icon}' class='inline-block w-4 h-4' style='color: {$record->color}' />" : '';
-                        return new HtmlString($icon . ' ' . e($state));
+
+                        return new HtmlString($icon.' '.e($state));
                     }),
 
                 Tables\Columns\ColorColumn::make('color')
@@ -184,4 +184,3 @@ class CategoryResource extends Resource
         return parent::getEloquentQuery()->where('user_id', auth()->id());
     }
 }
-

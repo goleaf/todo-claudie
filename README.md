@@ -1,59 +1,195 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Todo Claudie
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A modern note-taking and task management application built with Laravel 12 and Filament 4.
 
-## About Laravel
+## 🚀 Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **📝 Notes Management** - Create, edit, and organize notes with rich text support
+- **📁 Categories** - Organize notes into customizable categories
+- **🏷️ Tags** - Tag notes for easy filtering and discovery
+- **🎨 Custom Dashboard** - Personalized dashboard with widgets and statistics
+- **🌓 Dark Mode** - Beautiful light and dark themes
+- **🔐 Custom Auth Pages** - Stunning authentication pages with Filament Auth Designer
+- **🌍 Multi-language Ready** - Complete translation system
+- **📊 Analytics** - Track note creation, popular tags, and category distribution
+- **🎯 Quick Actions** - Bulk operations and advanced filtering
+- **📱 Responsive Design** - Works seamlessly on all devices
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🛠️ Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Backend**: Laravel 12
+- **Admin Panel**: Filament 4
+- **Frontend**: Livewire 3, Alpine.js 3, Tailwind CSS 4
+- **Database**: SQLite (configurable)
+- **Testing**: PHPUnit 11
+- **Code Quality**: Laravel Pint, PHPStan
 
-## Learning Laravel
+## 📋 Requirements
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- PHP 8.4+
+- Composer
+- Node.js & NPM
+- SQLite (or your preferred database)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🚀 Quick Start
 
-## Laravel Sponsors
+### Installation
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+# Clone the repository
+git clone <repository-url>
+cd todo-claudie
 
-### Premium Partners
+# Install PHP dependencies
+composer install
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# Install JavaScript dependencies
+npm install
 
-## Contributing
+# Create environment file
+cp .env.example .env
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Generate application key
+php artisan key:generate
 
-## Code of Conduct
+# Run migrations and seeders
+php artisan migrate --seed
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Build assets
+npm run build
+```
 
-## Security Vulnerabilities
+### Development
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+# Start the development server
+php artisan serve
 
-## License
+# Start Vite dev server (in another terminal)
+npm run dev
+```
+
+### Access the Application
+
+- **Frontend**: http://localhost:8000
+- **Admin Panel**: http://localhost:8000/admin
+
+## 📚 Documentation
+
+Comprehensive documentation is available in the [`docs/`](docs/) directory:
+
+- **[Getting Started](docs/START_HERE.md)** - Project overview and setup
+- **[Documentation Index](docs/INDEX.md)** - Complete documentation catalog
+- **[Dashboard Guide](docs/DASHBOARD_USER_GUIDE.md)** - Dashboard features and customization
+- **[Auth Designer](docs/FILAMENT_AUTH_DESIGNER_INTEGRATION.md)** - Auth page customization
+- **[Translation System](docs/FILAMENT_TRANSLATION_COMPLETE.md)** - Localization guide
+- **[Tasks](docs/tasks.md)** - Current development tasks
+
+### Quick Links
+
+- [Feature Integration Guides](docs/INDEX.md#feature-integration-guides)
+- [Testing Documentation](docs/RESOURCE_TESTS_COMPLETE.md)
+- [Project Management](docs/INDEX.md#project-management)
+
+## 🧪 Testing
+
+```bash
+# Run all tests
+php artisan test
+
+# Run specific test suite
+php artisan test --filter=NoteResourceTest
+
+# Run with coverage
+php artisan test --coverage
+```
+
+## 🎨 Customization
+
+### Dashboard
+The dashboard is fully customizable with drag-and-drop widgets. See the [Dashboard User Guide](docs/DASHBOARD_USER_GUIDE.md) for details.
+
+### Authentication Pages
+Custom authentication layouts powered by Filament Auth Designer. Add your background images to `public/assets/auth/`. See [integration guide](docs/FILAMENT_AUTH_DESIGNER_INTEGRATION.md).
+
+### Theme
+Dark mode is enabled by default. Users can toggle between light/dark/system themes.
+
+## 📦 Key Packages
+
+- **[Filament](https://filamentphp.com/)** - Admin panel and forms
+- **[Filament Auth Designer](https://github.com/caresome/filament-auth-designer)** - Custom auth pages
+- **[Livewire](https://livewire.laravel.com/)** - Dynamic interfaces
+- **[Alpine.js](https://alpinejs.dev/)** - JavaScript framework
+- **[Tailwind CSS](https://tailwindcss.com/)** - Utility-first CSS
+
+## 🔧 Development Tools
+
+```bash
+# Format code
+./vendor/bin/pint
+
+# Check code style
+./vendor/bin/pint --test
+
+# Run static analysis
+./vendor/bin/phpstan analyse
+
+# Clear caches
+php artisan optimize:clear
+```
+
+## 🌍 Localization
+
+The application includes a complete translation system. Language files are located in `lang/en/`.
+
+To add a new language, create a new directory in `lang/` (e.g., `lang/es/`) and copy the translation files.
+
+## 📝 Project Structure
+
+```
+.
+├── app/
+│   ├── Filament/          # Filament resources, pages, widgets
+│   ├── Http/              # Controllers and requests
+│   └── Models/            # Eloquent models
+├── database/
+│   ├── factories/         # Model factories
+│   ├── migrations/        # Database migrations
+│   └── seeders/           # Database seeders
+├── docs/                  # 📚 Project documentation
+├── lang/                  # Translation files
+├── resources/
+│   ├── css/               # Stylesheets
+│   ├── js/                # JavaScript files
+│   └── views/             # Blade templates
+├── routes/                # Application routes
+└── tests/                 # Test suites
+    ├── Feature/           # Feature tests
+    └── Unit/              # Unit tests
+```
+
+## 🤝 Contributing
+
+1. Check [current tasks](docs/tasks.md)
+2. Create a feature branch
+3. Write tests for new features
+4. Ensure code passes `./vendor/bin/pint`
+5. Submit a pull request
+
+## 📄 License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## 🙏 Credits
+
+Built with:
+- [Laravel](https://laravel.com)
+- [Filament](https://filamentphp.com)
+- [Livewire](https://livewire.laravel.com)
+- [Alpine.js](https://alpinejs.dev)
+- [Tailwind CSS](https://tailwindcss.com)
+
+---
+
+**For detailed documentation, visit the [`docs/`](docs/) directory.**

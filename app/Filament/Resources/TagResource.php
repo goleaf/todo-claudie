@@ -4,8 +4,10 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\TagResource\Pages;
 use App\Models\Tag;
+use Filament\Actions;
+use Filament\Forms\Components as FormComponents;
 use Filament\Resources\Resource;
-use Filament\Schemas\Components as Components;
+use Filament\Schemas\Components;
 use Filament\Schemas\Schema;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -15,40 +17,49 @@ class TagResource extends Resource
 {
     protected static ?string $model = Tag::class;
 
-    protected static ?string $navigationLabel = 'Теги';
+    public static function getNavigationLabel(): string
+    {
+        return __('filament.tags_navigation_label');
+    }
 
-    protected static ?string $modelLabel = 'тег';
+    public static function getModelLabel(): string
+    {
+        return __('filament.tag_model_label');
+    }
 
-    protected static ?string $pluralModelLabel = 'Теги';
+    public static function getPluralModelLabel(): string
+    {
+        return __('filament.tags_plural_label');
+    }
 
     public static function form(Schema $schema): Schema
     {
         return $schema
             ->components([
-                Components\TextInput::make('name')
-                    ->label('Название')
+                FormComponents\TextInput::make('name')
+                    ->label(__('filament.tag_name_label'))
                     ->required()
                     ->maxLength(50)
-                    ->placeholder('Введите название тега...')
+                    ->placeholder(__('filament.tag_name_placeholder'))
                     ->live(onBlur: true)
                     ->columnSpanFull(),
 
-                Components\TextInput::make('slug')
-                    ->label('Слаг')
+                FormComponents\TextInput::make('slug')
+                    ->label(__('filament.tag_slug_label'))
                     ->maxLength(50)
                     ->disabled()
                     ->dehydrated()
-                    ->helperText('Генерируется автоматически из названия')
+                    ->helperText(__('filament.tag_slug_helper'))
                     ->columnSpanFull(),
 
-                Components\Section::make('Статистика')
+                Components\Section::make(__('filament.statistics_section'))
                     ->schema([
-                        Components\Placeholder::make('notes_count')
-                            ->label('Количество заметок')
+                        FormComponents\Placeholder::make('notes_count')
+                            ->label(__('filament.notes_count_label'))
                             ->content(fn (?Tag $record): string => $record ? (string) $record->notes()->count() : '0'),
 
-                        Components\Placeholder::make('created_at')
-                            ->label('Дата создания')
+                        FormComponents\Placeholder::make('created_at')
+                            ->label(__('filament.created_at_label'))
                             ->content(fn (?Tag $record): string => $record ? $record->created_at->format('d.m.Y H:i') : '-'),
                     ])
                     ->columns(2)
@@ -61,58 +72,58 @@ class TagResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('name')
-                    ->label('Название')
+                    ->label(__('filament.tag_name_label'))
                     ->searchable()
                     ->sortable()
                     ->badge(),
 
                 Tables\Columns\TextColumn::make('slug')
-                    ->label('Слаг')
+                    ->label(__('filament.tag_slug_label'))
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 Tables\Columns\TextColumn::make('notes_count')
-                    ->label('Заметок')
+                    ->label(__('filament.notes_column_label'))
                     ->counts('notes')
                     ->sortable()
                     ->badge()
                     ->color('success'),
 
                 Tables\Columns\TextColumn::make('created_at')
-                    ->label('Создан')
+                    ->label(__('filament.created_column_label'))
                     ->dateTime('d.m.Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: false),
 
                 Tables\Columns\TextColumn::make('updated_at')
-                    ->label('Обновлен')
+                    ->label(__('filament.updated_column_label'))
                     ->date('d.m.Y')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 Tables\Filters\Filter::make('with_notes')
-                    ->label('С заметками')
+                    ->label(__('filament.with_notes_filter'))
                     ->query(fn (Builder $query): Builder => $query->has('notes')),
 
                 Tables\Filters\Filter::make('empty')
-                    ->label('Без заметок')
+                    ->label(__('filament.empty_notes_filter'))
                     ->query(fn (Builder $query): Builder => $query->doesntHave('notes')),
             ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make()
-                    ->modalHeading('Удалить тег?')
-                    ->modalDescription('Тег будет удален из всех заметок')
-                    ->modalSubmitActionLabel('Да, удалить'),
+            ->recordActions([
+                Actions\EditAction::make(),
+                Actions\DeleteAction::make()
+                    ->modalHeading(__('filament.delete_tag_heading'))
+                    ->modalDescription(__('filament.delete_tag_description'))
+                    ->modalSubmitActionLabel(__('filament.delete_tag_submit')),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make()
-                        ->modalHeading('Удалить выбранные теги?')
-                        ->modalDescription('Теги будут удалены из всех заметок')
-                        ->modalSubmitActionLabel('Да, удалить'),
+            ->toolbarActions([
+                Actions\BulkActionGroup::make([
+                    Actions\DeleteBulkAction::make()
+                        ->modalHeading(__('filament.delete_tags_heading'))
+                        ->modalDescription(__('filament.delete_tags_description'))
+                        ->modalSubmitActionLabel(__('filament.delete_tags_submit')),
                 ]),
             ])
             ->defaultSort('name', 'asc')
@@ -140,4 +151,3 @@ class TagResource extends Resource
         return parent::getEloquentQuery()->where('user_id', auth()->id());
     }
 }
-

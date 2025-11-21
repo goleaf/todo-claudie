@@ -109,4 +109,3 @@ class ProfileControllerTest extends TestCase
         $response->assertRedirect('/login');
     }
 }
-

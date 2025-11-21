@@ -3,17 +3,21 @@
 namespace App\Filament\Widgets;
 
 use App\Models\Tag;
+use Filament\Actions\Action;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget as BaseWidget;
 
 class PopularTagsWidget extends BaseWidget
 {
-    protected static ?string $heading = 'Популярные теги';
+    public function getHeading(): ?string
+    {
+        return __('filament.popular_tags_heading');
+    }
 
     protected static ?int $sort = 3;
 
-    protected int | string | array $columnSpan = 'half';
+    protected int|string|array $columnSpan = 'half';
 
     public function table(Table $table): Table
     {
@@ -26,7 +30,7 @@ class PopularTagsWidget extends BaseWidget
             )
             ->columns([
                 Tables\Columns\TextColumn::make('name')
-                    ->label('Тег')
+                    ->label(__('filament.tag_label'))
                     ->badge()
                     ->searchable()
                     ->sortable()
@@ -47,7 +51,7 @@ class PopularTagsWidget extends BaseWidget
                     }),
 
                 Tables\Columns\TextColumn::make('notes_count')
-                    ->label('Использований')
+                    ->label(__('filament.uses_label'))
                     ->badge()
                     ->color(fn (Tag $record): string => match (true) {
                         $record->notes_count >= 20 => 'success',
@@ -58,14 +62,13 @@ class PopularTagsWidget extends BaseWidget
                     ->alignEnd(),
             ])
             ->actions([
-                Tables\Actions\Action::make('filter')
-                    ->label('Фильтровать')
+                Action::make('filter')
+                    ->label(__('filament.filter_button'))
                     ->icon('heroicon-o-funnel')
                     ->url(fn (Tag $record): string => route('filament.admin.resources.notes.index', [
-                        'tableFilters[tags][values][0]' => $record->id
+                        'tableFilters[tags][values][0]' => $record->id,
                     ])),
             ])
             ->paginated(false);
     }
 }
-

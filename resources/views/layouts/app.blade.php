@@ -12,7 +12,9 @@
     </head>
     <body class="font-sans antialiased">
         <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
-            @include('layouts.navigation')
+            @if(auth()->check())
+                @include('layouts.navigation')
+            @endif
 
             <!-- Page Heading -->
             @isset($header)
@@ -24,8 +26,18 @@
             @endisset
 
             <!-- Page Content -->
-            <main>
-                {{ $slot }}
+            <main class="{{ !auth()->check() ? 'flex flex-col sm:justify-center items-center pt-6 sm:pt-0' : '' }}">
+                @if(!auth()->check() && !isset($skipLogo))
+                    <div class="mb-6">
+                        <a href="/">
+                            <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
+                        </a>
+                    </div>
+                @endif
+
+                <div class="{{ !auth()->check() && !isset($skipLogo) ? 'w-full sm:max-w-md px-6 py-4 bg-white dark:bg-gray-800 shadow-md overflow-hidden sm:rounded-lg' : '' }}">
+                    {{ $slot }}
+                </div>
             </main>
         </div>
     </body>

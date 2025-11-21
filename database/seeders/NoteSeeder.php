@@ -90,4 +90,3 @@ class NoteSeeder extends Seeder
         }
     }
 }
-

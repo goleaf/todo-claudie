@@ -4,9 +4,10 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\CategoryResource\Pages;
 use App\Models\Category;
-use Filament\Forms;
+use Filament\Actions;
+use Filament\Forms\Components as FormComponents;
 use Filament\Resources\Resource;
-use Filament\Schemas\Components as Components;
+use Filament\Schemas\Components;
 use Filament\Schemas\Schema;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -17,68 +18,77 @@ class CategoryResource extends Resource
 {
     protected static ?string $model = Category::class;
 
-    protected static ?string $navigationLabel = 'Категории';
+    public static function getNavigationLabel(): string
+    {
+        return __('filament.categories_navigation_label');
+    }
 
-    protected static ?string $modelLabel = 'категорию';
+    public static function getModelLabel(): string
+    {
+        return __('filament.category_model_label');
+    }
 
-    protected static ?string $pluralModelLabel = 'Категории';
+    public static function getPluralModelLabel(): string
+    {
+        return __('filament.categories_plural_label');
+    }
 
     public static function form(Schema $schema): Schema
     {
         return $schema
             ->components([
-                Components\Section::make('Информация о категории')
-                    ->description('Основные данные категории')
+                Components\Section::make(__('filament.category_info_section'))
+                    ->description(__('filament.category_info_description'))
                     ->schema([
-                        Components\TextInput::make('name')
-                            ->label('Название')
+                        FormComponents\TextInput::make('name')
+                            ->label(__('filament.category_name_label'))
                             ->required()
                             ->maxLength(100)
-                            ->placeholder('Например: Работа, Личное, Идеи')
+                            ->placeholder(__('filament.category_name_placeholder'))
                             ->live(onBlur: true)
-                            ->helperText('Уникальное название для вашей категории')
+                            ->helperText(__('filament.category_name_helper'))
                             ->columnSpan(1),
 
-                        Components\ColorPicker::make('color')
-                            ->label('Цвет')
+                        FormComponents\ColorPicker::make('color')
+                            ->label(__('filament.category_color_label'))
                             ->required()
                             ->default('#3b82f6')
-                            ->helperText('Выберите цвет для визуального отображения')
+                            ->helperText(__('filament.category_color_helper'))
                             ->columnSpan(1),
 
-                        Components\Select::make('icon')
-                            ->label('Иконка')
+                        FormComponents\Select::make('icon')
+                            ->label(__('filament.category_icon_label'))
                             ->options([
-                                'heroicon-o-briefcase' => 'Портфель (работа)',
-                                'heroicon-o-home' => 'Дом',
-                                'heroicon-o-heart' => 'Сердце (личное)',
-                                'heroicon-o-light-bulb' => 'Лампочка (идеи)',
-                                'heroicon-o-shopping-cart' => 'Корзина (покупки)',
-                                'heroicon-o-academic-cap' => 'Академическая шапка (обучение)',
-                                'heroicon-o-book-open' => 'Книга',
-                                'heroicon-o-code-bracket' => 'Код',
+                                'heroicon-o-briefcase' => __('filament.icon_briefcase'),
+                                'heroicon-o-home' => __('filament.icon_home'),
+                                'heroicon-o-heart' => __('filament.icon_heart'),
+                                'heroicon-o-light-bulb' => __('filament.icon_lightbulb'),
+                                'heroicon-o-shopping-cart' => __('filament.icon_shopping'),
+                                'heroicon-o-academic-cap' => __('filament.icon_academic'),
+                                'heroicon-o-book-open' => __('filament.icon_book'),
+                                'heroicon-o-code-bracket' => __('filament.icon_code'),
                             ])
                             ->searchable()
-                            ->placeholder('Выберите иконку')
+                            ->placeholder(__('filament.category_icon_placeholder'))
                             ->columnSpan(1),
 
-                        Components\Textarea::make('description')
-                            ->label('Описание')
+                        FormComponents\Textarea::make('description')
+                            ->label(__('filament.category_description_label'))
                             ->rows(3)
                             ->maxLength(500)
-                            ->placeholder('Краткое описание категории...')
+                            ->placeholder(__('filament.category_description_placeholder'))
                             ->columnSpanFull(),
                     ])
                     ->columns(2),
 
-                Components\Section::make('Статистика')
+                Components\Section::make(__('filament.statistics_section'))
                     ->schema([
-                        Components\Placeholder::make('notes_count')
-                            ->label('Количество заметок')
+                        FormComponents\Placeholder::make('notes_count')
+                            ->label(__('filament.notes_count_label'))
                             ->content(fn (?Category $record): string => $record ? (string) $record->notes()->count() : '0'),
 
-                        Components\Placeholder::make('created_at')
-                            ->label('Дата создания')
+                        FormComponents\Placeholder::make('created_at')
+                            ->label(__('filament.created_at_label'))
                             ->content(fn (?Category $record): string => $record ? $record->created_at->format('d.m.Y H:i') : '-'),
                     ])
                     ->columns(2)
@@ -91,71 +101,72 @@ class CategoryResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('name')
-                    ->label('Название')
+                    ->label(__('filament.category_name_label'))
                     ->searchable()
                     ->sortable()
                     ->description(fn (Category $record): ?string => $record->description)
                     ->formatStateUsing(function ($state, Category $record) {
                         $icon = $record->icon ? "<x-icon name='{$record->icon}' class='inline-block w-4 h-4' style='color: {$record->color}' />" : '';
-                        return new HtmlString($icon . ' ' . e($state));
+
+                        return new HtmlString($icon.' '.e($state));
                     }),
 
                 Tables\Columns\ColorColumn::make('color')
-                    ->label('Цвет')
+                    ->label(__('filament.color_column_label'))
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('notes_count')
-                    ->label('Заметок')
+                    ->label(__('filament.notes_column_label'))
                     ->counts('notes')
                     ->sortable()
                     ->badge()
                     ->color('success'),
 
                 Tables\Columns\TextColumn::make('created_at')
-                    ->label('Создана')
+                    ->label(__('filament.created_female_label'))
                     ->dateTime('d.m.Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: false),
 
                 Tables\Columns\TextColumn::make('updated_at')
-                    ->label('Обновлена')
+                    ->label(__('filament.updated_female_label'))
                     ->date('d.m.Y')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 Tables\Filters\Filter::make('with_notes')
-                    ->label('С заметками')
+                    ->label(__('filament.with_notes_filter'))
                     ->query(fn (Builder $query): Builder => $query->has('notes')),
 
                 Tables\Filters\Filter::make('empty')
-                    ->label('Пустые категории')
+                    ->label(__('filament.empty_categories_filter'))
                     ->query(fn (Builder $query): Builder => $query->doesntHave('notes')),
 
                 Tables\Filters\SelectFilter::make('color')
-                    ->label('Цвет')
+                    ->label(__('filament.color_filter_label'))
                     ->options([
-                        '#ef4444' => 'Красный',
-                        '#f97316' => 'Оранжевый',
-                        '#10b981' => 'Зеленый',
-                        '#3b82f6' => 'Синий',
-                        '#8b5cf6' => 'Фиолетовый',
+                        '#ef4444' => __('filament.color_red'),
+                        '#f97316' => __('filament.color_orange'),
+                        '#10b981' => __('filament.color_green'),
+                        '#3b82f6' => __('filament.color_blue'),
+                        '#8b5cf6' => __('filament.color_purple'),
                     ]),
             ])
-            ->actions([
-                Tables\Actions\ViewAction::make(),
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make()
-                    ->modalHeading('Удалить категорию?')
-                    ->modalDescription('Заметки этой категории не будут удалены')
-                    ->modalSubmitActionLabel('Да, удалить'),
+            ->recordActions([
+                Actions\ViewAction::make(),
+                Actions\EditAction::make(),
+                Actions\DeleteAction::make()
+                    ->modalHeading(__('filament.delete_category_heading'))
+                    ->modalDescription(__('filament.delete_category_description'))
+                    ->modalSubmitActionLabel(__('filament.delete_category_submit')),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make()
-                        ->modalHeading('Удалить выбранные категории?')
-                        ->modalDescription('Заметки этих категорий не будут удалены')
-                        ->modalSubmitActionLabel('Да, удалить'),
+            ->toolbarActions([
+                Actions\BulkActionGroup::make([
+                    Actions\DeleteBulkAction::make()
+                        ->modalHeading(__('filament.delete_categories_heading'))
+                        ->modalDescription(__('filament.delete_categories_description'))
+                        ->modalSubmitActionLabel(__('filament.delete_categories_submit')),
                 ]),
             ])
             ->defaultSort('name', 'asc')
@@ -184,4 +195,3 @@ class CategoryResource extends Resource
         return parent::getEloquentQuery()->where('user_id', auth()->id());
     }
 }
-

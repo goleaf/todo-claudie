@@ -15,7 +15,7 @@ class RecentNotesWidget extends BaseWidget
 
     protected static ?int $sort = 4;
 
-    protected int | string | array $columnSpan = 'full';
+    protected int|string|array $columnSpan = 'full';
 
     public function table(Table $table): Table
     {
@@ -40,7 +40,8 @@ class RecentNotesWidget extends BaseWidget
                         if ($record->is_favorite) {
                             $icons .= '<span class="inline-flex items-center rounded-md bg-yellow-50 px-2 py-1 text-xs font-medium text-yellow-700 ring-1 ring-inset ring-yellow-700/10">⭐ Избранная</span> ';
                         }
-                        return new HtmlString($icons . e($state));
+
+                        return new HtmlString($icons.e($state));
                     }),
 
                 Tables\Columns\TextColumn::make('category.name')
@@ -63,4 +64,3 @@ class RecentNotesWidget extends BaseWidget
             ->paginated(false);
     }
 }
-

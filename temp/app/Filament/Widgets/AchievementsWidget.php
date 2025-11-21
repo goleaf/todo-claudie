@@ -7,7 +7,6 @@ use App\Models\Note;
 use App\Models\Tag;
 use Filament\Widgets\Widget;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 class AchievementsWidget extends Widget
 {
@@ -15,7 +14,7 @@ class AchievementsWidget extends Widget
 
     protected static ?int $sort = 8;
 
-    protected int | string | array $columnSpan = 'half';
+    protected int|string|array $columnSpan = 'half';
 
     public function getViewData(): array
     {
@@ -108,4 +107,3 @@ class AchievementsWidget extends Widget
         return $streak;
     }
 }
-

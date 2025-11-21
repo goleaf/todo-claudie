@@ -84,6 +84,7 @@ class NoteResource extends Resource
                             ])
                             ->createOptionUsing(function (array $data): int {
                                 $data['user_id'] = auth()->id();
+
                                 return Category::create($data)->id;
                             }),
 
@@ -103,6 +104,7 @@ class NoteResource extends Resource
                             ->createOptionUsing(function (array $data): int {
                                 $data['user_id'] = auth()->id();
                                 $data['slug'] = Str::slug($data['name']);
+
                                 return Tag::create($data)->id;
                             }),
                     ])
@@ -179,7 +181,8 @@ class NoteResource extends Resource
                         if ($record->is_favorite) {
                             $icons .= '<x-icon name="heroicon-o-star" class="inline-block w-4 h-4 text-yellow-500" /> ';
                         }
-                        return new HtmlString($icons . e($state));
+
+                        return new HtmlString($icons.e($state));
                     }),
 
                 Tables\Columns\TextColumn::make('category.name')
@@ -203,9 +206,16 @@ class NoteResource extends Resource
                     ->sortable()
                     ->badge()
                     ->getStateUsing(function (Note $record): string {
-                        if ($record->is_archived) return 'Архивирована';
-                        if ($record->is_pinned) return 'Закреплена';
-                        if ($record->is_favorite) return 'Избранная';
+                        if ($record->is_archived) {
+                            return 'Архивирована';
+                        }
+                        if ($record->is_pinned) {
+                            return 'Закреплена';
+                        }
+                        if ($record->is_favorite) {
+                            return 'Избранная';
+                        }
+
                         return 'Активная';
                     })
                     ->color(fn (string $state): string => match ($state) {
@@ -288,11 +298,12 @@ class NoteResource extends Resource
                     ->indicateUsing(function (array $data): array {
                         $indicators = [];
                         if ($data['created_from'] ?? null) {
-                            $indicators[] = 'Создана от ' . $data['created_from'];
+                            $indicators[] = 'Создана от '.$data['created_from'];
                         }
                         if ($data['created_until'] ?? null) {
-                            $indicators[] = 'Создана до ' . $data['created_until'];
+                            $indicators[] = 'Создана до '.$data['created_until'];
                         }
+
                         return $indicators;
                     }),
             ])
@@ -300,15 +311,16 @@ class NoteResource extends Resource
                 Tables\Actions\ViewAction::make()
                     ->mutateRecordDataUsing(function (array $data, Note $record): array {
                         $record->increment('views_count');
+
                         return $data;
                     }),
                 Tables\Actions\EditAction::make(),
-                
+
                 Tables\Actions\Action::make('toggle_pin')
                     ->label(fn (Note $record): string => $record->is_pinned ? 'Открепить' : 'Закрепить')
                     ->icon('heroicon-o-paper-clip')
                     ->action(function (Note $record) {
-                        $record->update(['is_pinned' => !$record->is_pinned]);
+                        $record->update(['is_pinned' => ! $record->is_pinned]);
                         Notification::make()
                             ->title($record->is_pinned ? 'Заметка закреплена' : 'Заметка откреплена')
                             ->success()
@@ -319,7 +331,7 @@ class NoteResource extends Resource
                     ->label(fn (Note $record): string => $record->is_favorite ? 'Убрать из избранного' : 'В избранное')
                     ->icon('heroicon-o-star')
                     ->action(function (Note $record) {
-                        $record->update(['is_favorite' => !$record->is_favorite]);
+                        $record->update(['is_favorite' => ! $record->is_favorite]);
                         Notification::make()
                             ->title($record->is_favorite ? 'Добавлено в избранное' : 'Убрано из избранного')
                             ->success()
@@ -332,7 +344,7 @@ class NoteResource extends Resource
                     ->requiresConfirmation()
                     ->modalHeading(fn (Note $record): string => $record->is_archived ? 'Разархивировать заметку?' : 'Архивировать заметку?')
                     ->action(function (Note $record) {
-                        $newState = !$record->is_archived;
+                        $newState = ! $record->is_archived;
                         $record->update([
                             'is_archived' => $newState,
                             'archived_at' => $newState ? now() : null,
@@ -389,7 +401,7 @@ class NoteResource extends Resource
                         ->action(function (Collection $records, array $data) {
                             $records->each->update(['category_id' => $data['category_id']]);
                             Notification::make()
-                                ->title('Категория изменена для ' . $records->count() . ' заметок')
+                                ->title('Категория изменена для '.$records->count().' заметок')
                                 ->success()
                                 ->send();
                         }),
@@ -404,7 +416,7 @@ class NoteResource extends Resource
                                 'archived_at' => now(),
                             ]);
                             Notification::make()
-                                ->title('Архивировано ' . $records->count() . ' заметок')
+                                ->title('Архивировано '.$records->count().' заметок')
                                 ->success()
                                 ->send();
                         }),
@@ -415,7 +427,7 @@ class NoteResource extends Resource
                         ->action(function (Collection $records) {
                             $records->each->update(['is_pinned' => true]);
                             Notification::make()
-                                ->title('Закреплено ' . $records->count() . ' заметок')
+                                ->title('Закреплено '.$records->count().' заметок')
                                 ->success()
                                 ->send();
                         }),
@@ -451,4 +463,3 @@ class NoteResource extends Resource
         return parent::getEloquentQuery()->where('user_id', auth()->id());
     }
 }
-

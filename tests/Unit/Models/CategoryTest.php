@@ -14,8 +14,8 @@ class CategoryTest extends TestCase
 
     public function test_category_has_fillable_attributes(): void
     {
-        $category = new Category();
-        
+        $category = new Category;
+
         $this->assertEquals(
             ['user_id', 'name', 'color', 'icon', 'description'],
             $category->getFillable()
@@ -26,7 +26,7 @@ class CategoryTest extends TestCase
     {
         $user = User::factory()->create();
         $category = Category::factory()->create(['user_id' => $user->id]);
-        
+
         $this->assertInstanceOf(User::class, $category->user);
         $this->assertEquals($user->id, $category->user->id);
     }
@@ -35,12 +35,12 @@ class CategoryTest extends TestCase
     {
         $user = User::factory()->create();
         $category = Category::factory()->create(['user_id' => $user->id]);
-        
+
         Note::factory()->count(3)->create([
             'user_id' => $user->id,
             'category_id' => $category->id,
         ]);
-        
+
         $this->assertCount(3, $category->notes);
         $this->assertInstanceOf(Note::class, $category->notes->first());
     }
@@ -49,19 +49,19 @@ class CategoryTest extends TestCase
     {
         $user = User::factory()->create();
         $category = Category::factory()->create(['user_id' => $user->id]);
-        
+
         Note::factory()->count(5)->create([
             'user_id' => $user->id,
             'category_id' => $category->id,
         ]);
-        
+
         $this->assertEquals(5, $category->notesCount());
     }
 
     public function test_category_can_be_created(): void
     {
         $user = User::factory()->create();
-        
+
         $category = Category::create([
             'user_id' => $user->id,
             'name' => 'Work',
@@ -69,7 +69,7 @@ class CategoryTest extends TestCase
             'icon' => 'briefcase',
             'description' => 'Work related notes',
         ]);
-        
+
         $this->assertDatabaseHas('categories', [
             'user_id' => $user->id,
             'name' => 'Work',
@@ -82,9 +82,8 @@ class CategoryTest extends TestCase
     {
         $user = User::factory()->create();
         $category = Category::factory()->create(['user_id' => $user->id]);
-        
+
         $this->assertInstanceOf(\Illuminate\Support\Carbon::class, $category->created_at);
         $this->assertInstanceOf(\Illuminate\Support\Carbon::class, $category->updated_at);
     }
 }
-

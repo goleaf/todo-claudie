@@ -4,19 +4,26 @@ namespace App\Filament\Widgets;
 
 use App\Models\Category;
 use App\Models\Note;
+use Filament\Actions\Action;
+use Filament\Forms\Components\Checkbox;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
 use Filament\Notifications\Notification;
-use Filament\Schemas\Components as Components;
 use Filament\Schemas\Schema;
 use Filament\Widgets\Widget;
-use Illuminate\Database\Eloquent\Builder;
 
-class QuickCreateNoteWidget extends Widget
+class QuickCreateNoteWidget extends Widget implements HasForms
 {
+    use InteractsWithForms;
+
     protected string $view = 'filament.widgets.quick-create-note-widget';
 
     protected static ?int $sort = 5;
 
-    protected int | string | array $columnSpan = 'full';
+    protected int|string|array $columnSpan = 'full';
 
     public ?array $data = [];
 
@@ -29,31 +36,31 @@ class QuickCreateNoteWidget extends Widget
     {
         return $schema
             ->components([
-                Components\TextInput::make('title')
-                    ->label('Заголовок')
+                TextInput::make('title')
+                    ->label(__('filament.note_title_label'))
                     ->required()
                     ->maxLength(255)
-                    ->placeholder('Быстрая заметка...')
+                    ->placeholder(__('filament.note_title_placeholder'))
                     ->autofocus(),
 
-                Components\Textarea::make('content')
-                    ->label('Содержимое')
+                Textarea::make('content')
+                    ->label(__('filament.content_label'))
                     ->rows(3)
-                    ->placeholder('Краткое содержание заметки...')
+                    ->placeholder(__('filament.content_placeholder'))
                     ->columnSpanFull(),
 
-                Components\Select::make('category_id')
-                    ->label('Категория')
+                Select::make('category_id')
+                    ->label(__('filament.category_label'))
                     ->options(fn () => Category::where('user_id', auth()->id())->pluck('name', 'id'))
                     ->searchable()
                     ->preload()
-                    ->placeholder('Выберите категорию'),
+                    ->placeholder(__('filament.category_placeholder')),
 
-                Components\Checkbox::make('is_pinned')
-                    ->label('Закрепить'),
+                Checkbox::make('is_pinned')
+                    ->label(__('filament.pin_label')),
 
-                Components\Checkbox::make('is_favorite')
-                    ->label('В избранное'),
+                Checkbox::make('is_favorite')
+                    ->label(__('filament.favorite_label')),
             ])
             ->columns(3)
             ->statePath('data');
@@ -69,18 +76,17 @@ class QuickCreateNoteWidget extends Widget
         $this->form->fill();
 
         Notification::make()
-            ->title('Заметка создана!')
-            ->body('Вы можете сразу открыть её для редактирования')
+            ->title(__('filament.note_created_title'))
+            ->body(__('filament.note_created_body'))
             ->success()
             ->actions([
-                \Filament\Notifications\Actions\Action::make('view')
-                    ->label('Открыть')
+                Action::make('view')
+                    ->label(__('filament.open_button'))
                     ->url(route('filament.admin.resources.notes.view', ['record' => $note])),
-                \Filament\Notifications\Actions\Action::make('edit')
-                    ->label('Редактировать')
+                Action::make('edit')
+                    ->label(__('filament.edit_button'))
                     ->url(route('filament.admin.resources.notes.edit', ['record' => $note])),
             ])
             ->send();
     }
 }
-

@@ -21,8 +21,7 @@ class ViewNote extends ViewRecord
     protected function mutateFormDataBeforeFill(array $data): array
     {
         $this->record->increment('views_count');
-        
+
         return $data;
     }
 }
-

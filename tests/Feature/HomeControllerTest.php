@@ -151,7 +151,7 @@ class HomeControllerTest extends TestCase
         $response->assertViewHas('stats');
 
         $stats = $response->viewData('stats');
-        $this->assertEquals(7, $stats['total_notes']);
+        $this->assertEquals(10, $stats['total_notes']); // 5 + 2 + 3 = 10 active notes (archived not counted)
         $this->assertEquals(2, $stats['pinned_notes']);
         $this->assertEquals(3, $stats['favorite_notes']);
         $this->assertEquals(1, $stats['archived_notes']);

@@ -23,79 +23,79 @@ class LoginRequestTest extends TestCase
 
     public function test_authorize_returns_true(): void
     {
-        $request = new LoginRequest();
-        
+        $request = new LoginRequest;
+
         $this->assertTrue($request->authorize());
     }
 
     public function test_email_is_required(): void
     {
-        $request = new LoginRequest();
+        $request = new LoginRequest;
         $validator = Validator::make(
             ['password' => 'password'],
             $request->rules()
         );
-        
+
         $this->assertTrue($validator->fails());
         $this->assertArrayHasKey('email', $validator->errors()->toArray());
     }
 
     public function test_email_must_be_string(): void
     {
-        $request = new LoginRequest();
+        $request = new LoginRequest;
         $validator = Validator::make(
             ['email' => 12345, 'password' => 'password'],
             $request->rules()
         );
-        
+
         $this->assertTrue($validator->fails());
         $this->assertArrayHasKey('email', $validator->errors()->toArray());
     }
 
     public function test_email_must_be_valid_email_format(): void
     {
-        $request = new LoginRequest();
+        $request = new LoginRequest;
         $validator = Validator::make(
             ['email' => 'invalid-email', 'password' => 'password'],
             $request->rules()
         );
-        
+
         $this->assertTrue($validator->fails());
         $this->assertArrayHasKey('email', $validator->errors()->toArray());
     }
 
     public function test_password_is_required(): void
     {
-        $request = new LoginRequest();
+        $request = new LoginRequest;
         $validator = Validator::make(
             ['email' => 'test@example.com'],
             $request->rules()
         );
-        
+
         $this->assertTrue($validator->fails());
         $this->assertArrayHasKey('password', $validator->errors()->toArray());
     }
 
     public function test_password_must_be_string(): void
     {
-        $request = new LoginRequest();
+        $request = new LoginRequest;
         $validator = Validator::make(
             ['email' => 'test@example.com', 'password' => 12345],
             $request->rules()
         );
-        
+
         $this->assertTrue($validator->fails());
         $this->assertArrayHasKey('password', $validator->errors()->toArray());
     }
 
     public function test_valid_data_passes_validation(): void
     {
-        $request = new LoginRequest();
+        $request = new LoginRequest;
         $validator = Validator::make(
             ['email' => 'test@example.com', 'password' => 'password'],
             $request->rules()
         );
-        
+
         $this->assertFalse($validator->fails());
     }
 
@@ -105,14 +105,14 @@ class LoginRequestTest extends TestCase
             'email' => 'test@example.com',
             'password' => Hash::make('password'),
         ]);
-        
+
         $request = LoginRequest::create('/login', 'POST', [
             'email' => 'test@example.com',
             'password' => 'password',
         ]);
-        
+
         $request->authenticate();
-        
+
         $this->assertAuthenticatedAs($user);
     }
 
@@ -122,14 +122,14 @@ class LoginRequestTest extends TestCase
             'email' => 'test@example.com',
             'password' => Hash::make('password'),
         ]);
-        
+
         $request = LoginRequest::create('/login', 'POST', [
             'email' => 'test@example.com',
             'password' => 'wrong-password',
         ]);
-        
+
         $this->expectException(ValidationException::class);
-        
+
         $request->authenticate();
     }
 
@@ -139,9 +139,9 @@ class LoginRequestTest extends TestCase
             'email' => 'test@example.com',
             'password' => 'password',
         ]);
-        
+
         $throttleKey = $request->throttleKey();
-        
+
         $this->assertStringContainsString('test@example.com', $throttleKey);
         $this->assertStringContainsString($request->ip(), $throttleKey);
     }
@@ -152,12 +152,12 @@ class LoginRequestTest extends TestCase
             'email' => 'test@example.com',
             'password' => Hash::make('password'),
         ]);
-        
+
         $request = LoginRequest::create('/login', 'POST', [
             'email' => 'test@example.com',
             'password' => 'wrong-password',
         ]);
-        
+
         // Make 5 failed attempts
         for ($i = 0; $i < 5; $i++) {
             try {
@@ -166,12 +166,11 @@ class LoginRequestTest extends TestCase
                 // Expected to fail
             }
         }
-        
+
         // 6th attempt should be rate limited
         $this->expectException(ValidationException::class);
         $this->expectExceptionMessage('Too many login attempts');
-        
+
         $request->authenticate();
     }
 }
-

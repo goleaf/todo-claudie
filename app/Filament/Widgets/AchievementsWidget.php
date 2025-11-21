@@ -7,7 +7,6 @@ use App\Models\Note;
 use App\Models\Tag;
 use Filament\Widgets\Widget;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 class AchievementsWidget extends Widget
 {
@@ -15,7 +14,7 @@ class AchievementsWidget extends Widget
 
     protected static ?int $sort = 8;
 
-    protected int | string | array $columnSpan = 'half';
+    protected int|string|array $columnSpan = 'half';
 
     public function getViewData(): array
     {
@@ -51,19 +50,19 @@ class AchievementsWidget extends Widget
         $achievements = [];
 
         if ($totalNotes >= 1) {
-            $achievements[] = ['name' => 'Начало', 'icon' => '🎯', 'color' => 'gray'];
+            $achievements[] = ['name' => __('filament.beginning_achievement'), 'icon' => '🎯', 'color' => 'gray'];
         }
         if ($totalNotes >= 10) {
-            $achievements[] = ['name' => 'Новичок', 'icon' => '📝', 'color' => 'blue'];
+            $achievements[] = ['name' => __('filament.novice_achievement'), 'icon' => '📝', 'color' => 'blue'];
         }
         if ($totalNotes >= 50) {
-            $achievements[] = ['name' => 'Писатель', 'icon' => '✍️', 'color' => 'green'];
+            $achievements[] = ['name' => __('filament.writer_achievement'), 'icon' => '✍️', 'color' => 'green'];
         }
         if ($totalNotes >= 100) {
-            $achievements[] = ['name' => 'Архивариус', 'icon' => '📚', 'color' => 'purple'];
+            $achievements[] = ['name' => __('filament.archivist_achievement'), 'icon' => '📚', 'color' => 'purple'];
         }
         if ($totalNotes >= 500) {
-            $achievements[] = ['name' => 'Мастер', 'icon' => '🏆', 'color' => 'yellow'];
+            $achievements[] = ['name' => __('filament.master_achievement'), 'icon' => '🏆', 'color' => 'yellow'];
         }
 
         return [
@@ -108,4 +107,3 @@ class AchievementsWidget extends Widget
         return $streak;
     }
 }
-

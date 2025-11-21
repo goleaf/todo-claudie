@@ -2,7 +2,6 @@
 
 namespace App\Filament\Widgets;
 
-use App\Models\Category;
 use App\Models\Note;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -16,7 +15,7 @@ class QuickCreateNoteWidget extends Widget
 
     protected static ?int $sort = 5;
 
-    protected int | string | array $columnSpan = 'full';
+    protected int|string|array $columnSpan = 'full';
 
     public ?array $data = [];
 
@@ -83,4 +82,3 @@ class QuickCreateNoteWidget extends Widget
             ->send();
     }
 }
-

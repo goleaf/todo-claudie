@@ -16,17 +16,17 @@ class ProfileUpdateRequestTest extends TestCase
     {
         $user = User::factory()->create();
         $this->actingAs($user);
-        
+
         $request = ProfileUpdateRequest::create('/profile', 'PATCH', [
             'email' => 'test@example.com',
         ]);
         $request->setUserResolver(fn () => $user);
-        
+
         $validator = Validator::make(
             $request->all(),
             $request->rules()
         );
-        
+
         $this->assertTrue($validator->fails());
         $this->assertArrayHasKey('name', $validator->errors()->toArray());
     }
@@ -35,18 +35,18 @@ class ProfileUpdateRequestTest extends TestCase
     {
         $user = User::factory()->create();
         $this->actingAs($user);
-        
+
         $request = ProfileUpdateRequest::create('/profile', 'PATCH', [
             'name' => 12345,
             'email' => 'test@example.com',
         ]);
         $request->setUserResolver(fn () => $user);
-        
+
         $validator = Validator::make(
             $request->all(),
             $request->rules()
         );
-        
+
         $this->assertTrue($validator->fails());
         $this->assertArrayHasKey('name', $validator->errors()->toArray());
     }
@@ -55,18 +55,18 @@ class ProfileUpdateRequestTest extends TestCase
     {
         $user = User::factory()->create();
         $this->actingAs($user);
-        
+
         $request = ProfileUpdateRequest::create('/profile', 'PATCH', [
             'name' => str_repeat('a', 256),
             'email' => 'test@example.com',
         ]);
         $request->setUserResolver(fn () => $user);
-        
+
         $validator = Validator::make(
             $request->all(),
             $request->rules()
         );
-        
+
         $this->assertTrue($validator->fails());
         $this->assertArrayHasKey('name', $validator->errors()->toArray());
     }
@@ -75,17 +75,17 @@ class ProfileUpdateRequestTest extends TestCase
     {
         $user = User::factory()->create();
         $this->actingAs($user);
-        
+
         $request = ProfileUpdateRequest::create('/profile', 'PATCH', [
             'name' => 'Test User',
         ]);
         $request->setUserResolver(fn () => $user);
-        
+
         $validator = Validator::make(
             $request->all(),
             $request->rules()
         );
-        
+
         $this->assertTrue($validator->fails());
         $this->assertArrayHasKey('email', $validator->errors()->toArray());
     }
@@ -94,18 +94,18 @@ class ProfileUpdateRequestTest extends TestCase
     {
         $user = User::factory()->create();
         $this->actingAs($user);
-        
+
         $request = ProfileUpdateRequest::create('/profile', 'PATCH', [
             'name' => 'Test User',
             'email' => 'invalid-email',
         ]);
         $request->setUserResolver(fn () => $user);
-        
+
         $validator = Validator::make(
             $request->all(),
             $request->rules()
         );
-        
+
         $this->assertTrue($validator->fails());
         $this->assertArrayHasKey('email', $validator->errors()->toArray());
     }
@@ -114,19 +114,19 @@ class ProfileUpdateRequestTest extends TestCase
     {
         $user = User::factory()->create();
         $this->actingAs($user);
-        
+
         $request = ProfileUpdateRequest::create('/profile', 'PATCH', [
             'name' => 'Test User',
             'email' => 'TEST@EXAMPLE.COM',
         ]);
-        
+
         $request->setUserResolver(fn () => $user);
-        
+
         $validator = Validator::make(
             $request->all(),
             $request->rules()
         );
-        
+
         // The lowercase rule requires the email to be lowercase, so it should fail
         $this->assertTrue($validator->fails());
     }
@@ -135,18 +135,18 @@ class ProfileUpdateRequestTest extends TestCase
     {
         $user = User::factory()->create();
         $this->actingAs($user);
-        
+
         $request = ProfileUpdateRequest::create('/profile', 'PATCH', [
             'name' => 'Test User',
-            'email' => str_repeat('a', 250) . '@example.com',
+            'email' => str_repeat('a', 250).'@example.com',
         ]);
         $request->setUserResolver(fn () => $user);
-        
+
         $validator = Validator::make(
             $request->all(),
             $request->rules()
         );
-        
+
         $this->assertTrue($validator->fails());
         $this->assertArrayHasKey('email', $validator->errors()->toArray());
     }
@@ -155,20 +155,19 @@ class ProfileUpdateRequestTest extends TestCase
     {
         $user = User::factory()->create();
         $this->actingAs($user);
-        
+
         $request = ProfileUpdateRequest::create('/profile', 'PATCH', [
             'name' => 'John Doe',
             'email' => 'john@example.com',
         ]);
-        
+
         $request->setUserResolver(fn () => $user);
-        
+
         $validator = Validator::make(
             $request->all(),
             $request->rules()
         );
-        
+
         $this->assertFalse($validator->fails());
     }
 }
-

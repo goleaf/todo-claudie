@@ -10,7 +10,6 @@ use App\Filament\Widgets\PopularTagsWidget;
 use App\Filament\Widgets\QuickCreateNoteWidget;
 use App\Filament\Widgets\RecentNotesWidget;
 use App\Filament\Widgets\RemindersWidget;
-use App\Models\UserDashboardPreference;
 use Filament\Actions\Action;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Notifications\Notification;
@@ -19,7 +18,10 @@ use Livewire\Attributes\On;
 
 class Dashboard extends BaseDashboard
 {
-    protected static ?string $navigationLabel = 'Панель управления';
+    public static function getNavigationLabel(): string
+    {
+        return __('filament.dashboard_navigation_label');
+    }
 
     protected string $view = 'filament.pages.dashboard';
 
@@ -56,7 +58,7 @@ class Dashboard extends BaseDashboard
         $hiddenWidgets = auth()->user()->dashboardPreference?->hidden_widgets ?? [];
 
         return array_values(array_filter($allWidgets, function ($widget) use ($hiddenWidgets) {
-            return !in_array($widget, $hiddenWidgets);
+            return ! in_array($widget, $hiddenWidgets);
         }));
     }
 
@@ -64,12 +66,12 @@ class Dashboard extends BaseDashboard
     {
         return [
             Action::make('configure')
-                ->label('Настроить виджеты')
+                ->label(__('filament.configure_widgets_button'))
                 ->icon('heroicon-o-cog-6-tooth')
                 ->color('gray')
                 ->form([
                     CheckboxList::make('visible_widgets')
-                        ->label('Видимые виджеты')
+                        ->label(__('filament.visible_widgets_label'))
                         ->options($this->getWidgetOptions())
                         ->default($this->getVisibleWidgets())
                         ->columns(2),
@@ -83,14 +85,14 @@ class Dashboard extends BaseDashboard
     protected function getWidgetOptions(): array
     {
         return [
-            NotesStatsWidget::class => 'Статистика заметок',
-            CategoryDistributionWidget::class => 'Распределение по категориям',
-            PopularTagsWidget::class => 'Популярные теги',
-            RecentNotesWidget::class => 'Последние заметки',
-            QuickCreateNoteWidget::class => 'Быстрое создание',
-            RemindersWidget::class => 'Напоминания',
-            ActivityGraphWidget::class => 'График активности',
-            AchievementsWidget::class => 'Достижения',
+            NotesStatsWidget::class => __('filament.widget_notes_stats'),
+            CategoryDistributionWidget::class => __('filament.widget_category_distribution'),
+            PopularTagsWidget::class => __('filament.widget_popular_tags'),
+            RecentNotesWidget::class => __('filament.widget_recent_notes'),
+            QuickCreateNoteWidget::class => __('filament.widget_quick_create'),
+            RemindersWidget::class => __('filament.widget_reminders'),
+            ActivityGraphWidget::class => __('filament.widget_activity_graph'),
+            AchievementsWidget::class => __('filament.widget_achievements'),
         ];
     }
 
@@ -100,7 +102,7 @@ class Dashboard extends BaseDashboard
         $allWidgets = array_keys($this->getWidgetOptions());
 
         return array_values(array_filter($allWidgets, function ($widget) use ($hiddenWidgets) {
-            return !in_array($widget, $hiddenWidgets);
+            return ! in_array($widget, $hiddenWidgets);
         }));
     }
 
@@ -118,8 +120,8 @@ class Dashboard extends BaseDashboard
         ]);
 
         Notification::make()
-            ->title('Настройки сохранены')
-            ->body('Видимость виджетов обновлена')
+            ->title(__('filament.settings_saved_title'))
+            ->body(__('filament.settings_saved_body'))
             ->success()
             ->send();
 
@@ -140,12 +142,12 @@ class Dashboard extends BaseDashboard
         $this->widgetOrder = $order;
 
         Notification::make()
-            ->title('Порядок виджетов сохранен')
+            ->title(__('filament.widget_order_saved_title'))
             ->success()
             ->send();
     }
 
-    public function getColumns(): int | array
+    public function getColumns(): int|array
     {
         return [
             'sm' => 1,
@@ -156,7 +158,7 @@ class Dashboard extends BaseDashboard
 
     public function getTitle(): string
     {
-        $userName = auth()->user()->name ?? 'Пользователь';
+        $userName = auth()->user()->name ?? __('filament.default_user_name');
         $greeting = $this->getGreeting();
 
         return "{$greeting}, {$userName}!";
@@ -167,10 +169,10 @@ class Dashboard extends BaseDashboard
         $hour = now()->hour;
 
         return match (true) {
-            $hour < 6 => 'Доброй ночи',
-            $hour < 12 => 'Доброе утро',
-            $hour < 18 => 'Добрый день',
-            default => 'Добрый вечер',
+            $hour < 6 => __('filament.greeting_night'),
+            $hour < 12 => __('filament.greeting_morning'),
+            $hour < 18 => __('filament.greeting_afternoon'),
+            default => __('filament.greeting_evening'),
         };
     }
 
@@ -179,4 +181,3 @@ class Dashboard extends BaseDashboard
         return $this->getTitle();
     }
 }
-

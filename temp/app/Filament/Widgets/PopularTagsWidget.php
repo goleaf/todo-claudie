@@ -13,7 +13,7 @@ class PopularTagsWidget extends BaseWidget
 
     protected static ?int $sort = 3;
 
-    protected int | string | array $columnSpan = 'half';
+    protected int|string|array $columnSpan = 'half';
 
     public function table(Table $table): Table
     {
@@ -42,10 +42,9 @@ class PopularTagsWidget extends BaseWidget
                     ->label('Фильтровать')
                     ->icon('heroicon-o-funnel')
                     ->url(fn (Tag $record): string => route('filament.admin.resources.notes.index', [
-                        'tableFilters[tags][values][0]' => $record->id
+                        'tableFilters[tags][values][0]' => $record->id,
                     ])),
             ])
             ->paginated(false);
     }
 }
-

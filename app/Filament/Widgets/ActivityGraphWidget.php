@@ -8,13 +8,19 @@ use Illuminate\Support\Facades\DB;
 
 class ActivityGraphWidget extends ChartWidget
 {
-    protected ?string $heading = 'График активности';
-    
-    protected ?string $description = 'Количество созданных заметок по дням';
+    public function getHeading(): ?string
+    {
+        return __('filament.activity_graph_heading');
+    }
+
+    public function getDescription(): ?string
+    {
+        return __('filament.activity_graph_description');
+    }
 
     protected static ?int $sort = 7;
 
-    protected int | string | array $columnSpan = 'full';
+    protected int|string|array $columnSpan = 'full';
 
     public ?string $filter = 'month';
 
@@ -43,7 +49,7 @@ class ActivityGraphWidget extends ChartWidget
         while ($currentDate <= $endDate) {
             $dateStr = $currentDate->format('Y-m-d');
             $labels[] = $currentDate->format('d.m');
-            
+
             $dayData = $data->firstWhere('date', $dateStr);
             $values[] = $dayData ? $dayData->count : 0;
 
@@ -51,13 +57,13 @@ class ActivityGraphWidget extends ChartWidget
         }
 
         // Find peak activity (max value)
-        $maxValue = !empty($values) ? max($values) : 0;
-        
+        $maxValue = ! empty($values) ? max($values) : 0;
+
         // Create point colors and sizes to highlight peak days
         $pointBackgroundColors = [];
         $pointBorderColors = [];
         $pointRadius = [];
-        
+
         foreach ($values as $value) {
             if ($value > 0 && $value === $maxValue && $maxValue > 0) {
                 // Peak activity - larger, highlighted point
@@ -80,7 +86,7 @@ class ActivityGraphWidget extends ChartWidget
         return [
             'datasets' => [
                 [
-                    'label' => 'Созданных заметок',
+                    'label' => __('filament.created_notes_label'),
                     'data' => $values,
                     'backgroundColor' => 'rgba(59, 130, 246, 0.1)',
                     'borderColor' => 'rgb(59, 130, 246)',
@@ -97,17 +103,17 @@ class ActivityGraphWidget extends ChartWidget
         ];
     }
 
-    protected function getType(): string
+    public function getType(): string
     {
         return 'line';
     }
 
-    protected function getFilters(): ?array
+    public function getFilters(): ?array
     {
         return [
-            'week' => 'Неделя',
-            'month' => 'Месяц',
-            'year' => 'Год',
+            'week' => __('filament.week_filter'),
+            'month' => __('filament.month_filter'),
+            'year' => __('filament.year_filter'),
         ];
     }
 
@@ -137,13 +143,13 @@ class ActivityGraphWidget extends ChartWidget
                     ],
                     'title' => [
                         'display' => true,
-                        'text' => 'Количество заметок',
+                        'text' => __('filament.notes_count_axis'),
                     ],
                 ],
                 'x' => [
                     'title' => [
                         'display' => true,
-                        'text' => 'Дата',
+                        'text' => __('filament.date_axis'),
                     ],
                 ],
             ],
@@ -156,5 +162,9 @@ class ActivityGraphWidget extends ChartWidget
             'maintainAspectRatio' => true,
         ];
     }
-}
 
+    public function getCachedData(): array
+    {
+        return parent::getCachedData();
+    }
+}

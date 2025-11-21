@@ -140,4 +140,3 @@ class TagResource extends Resource
         return parent::getEloquentQuery()->where('user_id', auth()->id());
     }
 }
-

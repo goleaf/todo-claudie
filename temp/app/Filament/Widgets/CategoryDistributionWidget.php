@@ -12,7 +12,7 @@ class CategoryDistributionWidget extends ChartWidget
 
     protected static ?int $sort = 2;
 
-    protected int | string | array $columnSpan = 'half';
+    protected int|string|array $columnSpan = 'half';
 
     protected function getData(): array
     {
@@ -66,4 +66,3 @@ class CategoryDistributionWidget extends ChartWidget
         ];
     }
 }
-

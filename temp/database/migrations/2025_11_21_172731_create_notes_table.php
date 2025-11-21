@@ -25,7 +25,7 @@ return new class extends Migration
             $table->timestamp('reminder_at')->nullable();
             $table->timestamps();
             $table->softDeletes();
-            
+
             $table->index('user_id');
             $table->index('category_id');
             $table->index('is_pinned');

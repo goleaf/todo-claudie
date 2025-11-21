@@ -17,4 +17,3 @@ class ListNotes extends ListRecords
         ];
     }
 }
-

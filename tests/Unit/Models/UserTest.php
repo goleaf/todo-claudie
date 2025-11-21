@@ -15,8 +15,8 @@ class UserTest extends TestCase
 
     public function test_user_has_fillable_attributes(): void
     {
-        $user = new User();
-        
+        $user = new User;
+
         $this->assertEquals(
             ['name', 'email', 'password'],
             $user->getFillable()
@@ -26,9 +26,9 @@ class UserTest extends TestCase
     public function test_user_hides_sensitive_attributes(): void
     {
         $user = User::factory()->create();
-        
+
         $array = $user->toArray();
-        
+
         $this->assertArrayNotHasKey('password', $array);
         $this->assertArrayNotHasKey('remember_token', $array);
     }
@@ -38,7 +38,7 @@ class UserTest extends TestCase
         $user = User::factory()->create([
             'email_verified_at' => now(),
         ]);
-        
+
         $this->assertInstanceOf(\Illuminate\Support\Carbon::class, $user->email_verified_at);
     }
 
@@ -47,7 +47,7 @@ class UserTest extends TestCase
         $user = User::factory()->create([
             'password' => 'plain-password',
         ]);
-        
+
         $this->assertNotEquals('plain-password', $user->password);
         $this->assertTrue(\Hash::check('plain-password', $user->password));
     }
@@ -56,12 +56,12 @@ class UserTest extends TestCase
     {
         $user = User::factory()->create();
         $category = Category::factory()->create(['user_id' => $user->id]);
-        
+
         Note::factory()->count(3)->create([
             'user_id' => $user->id,
             'category_id' => $category->id,
         ]);
-        
+
         $this->assertCount(3, $user->notes);
         $this->assertInstanceOf(Note::class, $user->notes->first());
     }
@@ -69,11 +69,11 @@ class UserTest extends TestCase
     public function test_user_has_many_categories(): void
     {
         $user = User::factory()->create();
-        
+
         Category::factory()->count(3)->create([
             'user_id' => $user->id,
         ]);
-        
+
         $this->assertCount(3, $user->categories);
         $this->assertInstanceOf(Category::class, $user->categories->first());
     }
@@ -81,11 +81,11 @@ class UserTest extends TestCase
     public function test_user_has_many_tags(): void
     {
         $user = User::factory()->create();
-        
+
         Tag::factory()->count(3)->create([
             'user_id' => $user->id,
         ]);
-        
+
         $this->assertCount(3, $user->tags);
         $this->assertInstanceOf(Tag::class, $user->tags->first());
     }
@@ -96,11 +96,10 @@ class UserTest extends TestCase
             'name' => 'John Doe',
             'email' => 'john@example.com',
         ]);
-        
+
         $this->assertDatabaseHas('users', [
             'name' => 'John Doe',
             'email' => 'john@example.com',
         ]);
     }
 }
-

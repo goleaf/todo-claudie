@@ -8,11 +8,14 @@ use Filament\Widgets\ChartWidget;
 
 class CategoryDistributionWidget extends ChartWidget
 {
-    protected ?string $heading = 'Распределение заметок по категориям';
+    public function getHeading(): ?string
+    {
+        return __('filament.category_distribution_heading');
+    }
 
     protected static ?int $sort = 2;
 
-    protected int | string | array $columnSpan = 'half';
+    protected int|string|array $columnSpan = 'half';
 
     protected function getData(): array
     {
@@ -32,9 +35,9 @@ class CategoryDistributionWidget extends ChartWidget
         $colors = $categoriesData->pluck('color')->toArray();
 
         if ($notesWithoutCategory > 0) {
-            $labels[] = 'Без категории';
+            $labels[] = __('filament.no_category');
             $data[] = $notesWithoutCategory;
-            $colors[] = '#9ca3af'; // Gray color for "Без категории"
+            $colors[] = '#9ca3af';
         }
 
         // Calculate percentages for labels
@@ -49,7 +52,7 @@ class CategoryDistributionWidget extends ChartWidget
         return [
             'datasets' => [
                 [
-                    'label' => 'Заметок',
+                    'label' => __('filament.notes_count_label'),
                     'data' => $data,
                     'backgroundColor' => $colors,
                     'borderColor' => '#ffffff',
@@ -60,7 +63,7 @@ class CategoryDistributionWidget extends ChartWidget
         ];
     }
 
-    protected function getType(): string
+    public function getType(): string
     {
         return 'pie';
     }
@@ -78,5 +81,9 @@ class CategoryDistributionWidget extends ChartWidget
             'maintainAspectRatio' => true,
         ];
     }
-}
 
+    public function getCachedData(): array
+    {
+        return parent::getCachedData();
+    }
+}

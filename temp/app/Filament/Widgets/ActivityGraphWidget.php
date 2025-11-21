@@ -12,7 +12,7 @@ class ActivityGraphWidget extends ChartWidget
 
     protected static ?int $sort = 7;
 
-    protected int | string | array $columnSpan = 'full';
+    protected int|string|array $columnSpan = 'full';
 
     public ?string $filter = 'month';
 
@@ -41,7 +41,7 @@ class ActivityGraphWidget extends ChartWidget
         while ($currentDate <= $endDate) {
             $dateStr = $currentDate->format('Y-m-d');
             $labels[] = $currentDate->format('d.m');
-            
+
             $dayData = $data->firstWhere('date', $dateStr);
             $values[] = $dayData ? $dayData->count : 0;
 
@@ -95,4 +95,3 @@ class ActivityGraphWidget extends ChartWidget
         ];
     }
 }
-

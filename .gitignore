@@ -22,3 +22,32 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Database
+/database/*.sqlite
+/database/*.sqlite-journal
+/database/*.db
+
+# IDE
+.idea/
+.phpstorm.meta.php
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+/public/css/
+/public/js/
+/public/assets/
+
+# Test results
+test-results.xml
+/coverage
+
+# Temporary files
+/temp/
+/.playwright-mcp/

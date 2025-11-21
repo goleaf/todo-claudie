@@ -1,7 +1,7 @@
 <x-filament-widgets::widget>
     <x-filament::section>
         <x-slot name="heading">
-            Быстрое создание заметки
+            {{ __('filament.quick_create_heading') }}
         </x-slot>
 
         <form wire:submit="create">
@@ -9,7 +9,7 @@
 
             <div class="mt-4">
                 <x-filament::button type="submit" icon="heroicon-o-plus">
-                    Создать заметку
+                    {{ __('filament.create_note_button') }}
                 </x-filament::button>
             </div>
         </form>

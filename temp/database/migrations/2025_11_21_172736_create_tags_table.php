@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('name', 50);
             $table->string('slug', 50);
             $table->timestamps();
-            
+
             $table->unique(['user_id', 'slug']);
         });
     }

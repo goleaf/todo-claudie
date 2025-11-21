@@ -34,7 +34,7 @@ class HomeTest extends TestCase
     public function test_home_page_displays_user_statistics(): void
     {
         $user = User::factory()->create();
-        
+
         // Create test data
         Note::factory()->count(5)->create(['user_id' => $user->id]);
         Category::factory()->count(3)->create(['user_id' => $user->id]);
@@ -55,7 +55,7 @@ class HomeTest extends TestCase
     {
         $user = User::factory()->create();
         $category = Category::factory()->create(['user_id' => $user->id]);
-        
+
         $note = Note::factory()->create([
             'user_id' => $user->id,
             'category_id' => $category->id,
@@ -73,7 +73,7 @@ class HomeTest extends TestCase
     public function test_home_page_displays_pinned_notes(): void
     {
         $user = User::factory()->create();
-        
+
         $pinnedNote = Note::factory()->create([
             'user_id' => $user->id,
             'title' => 'Pinned Note',
@@ -90,13 +90,13 @@ class HomeTest extends TestCase
     public function test_home_page_displays_categories_with_count(): void
     {
         $user = User::factory()->create();
-        
+
         $category = Category::factory()->create([
             'user_id' => $user->id,
             'name' => 'Work',
             'icon' => '💼',
         ]);
-        
+
         Note::factory()->count(3)->create([
             'user_id' => $user->id,
             'category_id' => $category->id,
@@ -112,12 +112,12 @@ class HomeTest extends TestCase
     public function test_home_page_displays_tags_with_count(): void
     {
         $user = User::factory()->create();
-        
+
         $tag = Tag::factory()->create([
             'user_id' => $user->id,
             'name' => 'important',
         ]);
-        
+
         $note = Note::factory()->create(['user_id' => $user->id]);
         $note->tags()->attach($tag);
 
@@ -130,7 +130,7 @@ class HomeTest extends TestCase
     public function test_home_page_displays_favorite_notes(): void
     {
         $user = User::factory()->create();
-        
+
         $favoriteNote = Note::factory()->create([
             'user_id' => $user->id,
             'title' => 'Favorite Note',
@@ -158,13 +158,13 @@ class HomeTest extends TestCase
     {
         $user1 = User::factory()->create();
         $user2 = User::factory()->create();
-        
+
         // Create data for user 2
         $note2 = Note::factory()->create([
             'user_id' => $user2->id,
             'title' => 'User 2 Note',
         ]);
-        
+
         // Create data for user 1
         $note1 = Note::factory()->create([
             'user_id' => $user1->id,

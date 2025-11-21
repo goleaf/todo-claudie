@@ -23,4 +23,3 @@ class EditNote extends EditRecord
         return $this->getResource()::getUrl('index');
     }
 }
-

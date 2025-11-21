@@ -7,7 +7,6 @@ use Filament\Notifications\Notification;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget as BaseWidget;
-use Illuminate\Database\Eloquent\Builder;
 
 class RemindersWidget extends BaseWidget
 {
@@ -15,7 +14,7 @@ class RemindersWidget extends BaseWidget
 
     protected static ?int $sort = 6;
 
-    protected int | string | array $columnSpan = 'full';
+    protected int|string|array $columnSpan = 'full';
 
     public function table(Table $table): Table
     {
@@ -38,9 +37,9 @@ class RemindersWidget extends BaseWidget
                     ->dateTime('d.m.Y H:i')
                     ->color(fn (Note $record): string => $record->reminder_at < now() ? 'danger' : 'success')
                     ->badge()
-                    ->description(fn (Note $record): string => $record->reminder_at < now() 
-                        ? 'Просрочено ' . $record->reminder_at->diffForHumans()
-                        : 'Через ' . now()->diffForHumans($record->reminder_at, true)
+                    ->description(fn (Note $record): string => $record->reminder_at < now()
+                        ? 'Просрочено '.$record->reminder_at->diffForHumans()
+                        : 'Через '.now()->diffForHumans($record->reminder_at, true)
                     ),
             ])
             ->actions([
@@ -63,4 +62,3 @@ class RemindersWidget extends BaseWidget
             ->emptyStateIcon('heroicon-o-bell-slash');
     }
 }
-

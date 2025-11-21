@@ -15,8 +15,8 @@ class NoteTest extends TestCase
 
     public function test_note_has_fillable_attributes(): void
     {
-        $note = new Note();
-        
+        $note = new Note;
+
         $expected = [
             'user_id',
             'category_id',
@@ -29,7 +29,7 @@ class NoteTest extends TestCase
             'views_count',
             'reminder_at',
         ];
-        
+
         $this->assertEquals($expected, $note->getFillable());
     }
 
@@ -41,7 +41,7 @@ class NoteTest extends TestCase
             'user_id' => $user->id,
             'category_id' => $category->id,
         ]);
-        
+
         $this->assertInstanceOf(User::class, $note->user);
         $this->assertEquals($user->id, $note->user->id);
     }
@@ -54,7 +54,7 @@ class NoteTest extends TestCase
             'user_id' => $user->id,
             'category_id' => $category->id,
         ]);
-        
+
         $this->assertInstanceOf(Category::class, $note->category);
         $this->assertEquals($category->id, $note->category->id);
     }
@@ -67,10 +67,10 @@ class NoteTest extends TestCase
             'user_id' => $user->id,
             'category_id' => $category->id,
         ]);
-        
+
         $tags = Tag::factory()->count(3)->create(['user_id' => $user->id]);
         $note->tags()->attach($tags->pluck('id'));
-        
+
         $this->assertCount(3, $note->tags);
         $this->assertInstanceOf(Tag::class, $note->tags->first());
     }
@@ -86,7 +86,7 @@ class NoteTest extends TestCase
             'is_favorite' => true,
             'is_archived' => false,
         ]);
-        
+
         $this->assertTrue($note->is_pinned);
         $this->assertTrue($note->is_favorite);
         $this->assertFalse($note->is_archived);
@@ -103,7 +103,7 @@ class NoteTest extends TestCase
             'archived_at' => now(),
             'reminder_at' => now(),
         ]);
-        
+
         $this->assertInstanceOf(\Illuminate\Support\Carbon::class, $note->archived_at);
         $this->assertInstanceOf(\Illuminate\Support\Carbon::class, $note->reminder_at);
     }
@@ -112,21 +112,21 @@ class NoteTest extends TestCase
     {
         $user = User::factory()->create();
         $category = Category::factory()->create(['user_id' => $user->id]);
-        
+
         Note::factory()->create([
             'user_id' => $user->id,
             'category_id' => $category->id,
             'is_pinned' => true,
         ]);
-        
+
         Note::factory()->create([
             'user_id' => $user->id,
             'category_id' => $category->id,
             'is_pinned' => false,
         ]);
-        
+
         $pinnedNotes = Note::pinned()->get();
-        
+
         $this->assertCount(1, $pinnedNotes);
         $this->assertTrue($pinnedNotes->first()->is_pinned);
     }
@@ -135,21 +135,21 @@ class NoteTest extends TestCase
     {
         $user = User::factory()->create();
         $category = Category::factory()->create(['user_id' => $user->id]);
-        
+
         Note::factory()->create([
             'user_id' => $user->id,
             'category_id' => $category->id,
             'is_favorite' => true,
         ]);
-        
+
         Note::factory()->create([
             'user_id' => $user->id,
             'category_id' => $category->id,
             'is_favorite' => false,
         ]);
-        
+
         $favoriteNotes = Note::favorite()->get();
-        
+
         $this->assertCount(1, $favoriteNotes);
         $this->assertTrue($favoriteNotes->first()->is_favorite);
     }
@@ -158,21 +158,21 @@ class NoteTest extends TestCase
     {
         $user = User::factory()->create();
         $category = Category::factory()->create(['user_id' => $user->id]);
-        
+
         Note::factory()->create([
             'user_id' => $user->id,
             'category_id' => $category->id,
             'is_archived' => false,
         ]);
-        
+
         Note::factory()->create([
             'user_id' => $user->id,
             'category_id' => $category->id,
             'is_archived' => true,
         ]);
-        
+
         $activeNotes = Note::active()->get();
-        
+
         $this->assertCount(1, $activeNotes);
         $this->assertFalse($activeNotes->first()->is_archived);
     }
@@ -181,21 +181,21 @@ class NoteTest extends TestCase
     {
         $user = User::factory()->create();
         $category = Category::factory()->create(['user_id' => $user->id]);
-        
+
         Note::factory()->create([
             'user_id' => $user->id,
             'category_id' => $category->id,
             'is_archived' => true,
         ]);
-        
+
         Note::factory()->create([
             'user_id' => $user->id,
             'category_id' => $category->id,
             'is_archived' => false,
         ]);
-        
+
         $archivedNotes = Note::archived()->get();
-        
+
         $this->assertCount(1, $archivedNotes);
         $this->assertTrue($archivedNotes->first()->is_archived);
     }
@@ -208,11 +208,10 @@ class NoteTest extends TestCase
             'user_id' => $user->id,
             'category_id' => $category->id,
         ]);
-        
+
         $note->delete();
-        
+
         $this->assertSoftDeleted('notes', ['id' => $note->id]);
         $this->assertNotNull($note->fresh()?->deleted_at);
     }
 }
-

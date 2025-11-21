@@ -10,3 +10,40 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+    .backdrop-blur-sm {
+        backdrop-filter: blur(4px);
+    }
+    
+    .backdrop-blur-md {
+        backdrop-filter: blur(12px);
+    }
+}
+
+@layer components {
+    .card-hover {
+        transition: all 0.3s;
+    }
+    
+    .card-hover:hover {
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        transform: translateY(-0.25rem);
+    }
+    
+    .gradient-border {
+        position: relative;
+    }
+    
+    .gradient-border::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 2px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+    }
+}

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "958d07f1307a8a246bc7dafa48fb7082",
+    "content-hash": "161b59293ab1b27228f1a6122b0b1a80",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -350,6 +350,80 @@
                 }
             ],
             "time": "2024-02-09T16:56:22+00:00"
+        },
+        {
+            "name": "caresome/filament-auth-designer",
+            "version": "v1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/caresome/filament-auth-designer.git",
+                "reference": "8133757020f778db7e54dc56769bc994603a17f8"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/caresome/filament-auth-designer/zipball/8133757020f778db7e54dc56769bc994603a17f8",
+                "reference": "8133757020f778db7e54dc56769bc994603a17f8",
+                "shasum": ""
+            },
+            "require": {
+                "filament/filament": "^4.0",
+                "illuminate/contracts": "^11.0||^12.0",
+                "php": "^8.2|^8.3|^8.4",
+                "spatie/laravel-package-tools": "^1.16"
+            },
+            "require-dev": {
+                "larastan/larastan": "^3.0",
+                "laravel/pint": "^1.14",
+                "nunomaduro/collision": "^8.8",
+                "orchestra/testbench": "^10.0.0||^9.0.0",
+                "pestphp/pest": "^4.0",
+                "pestphp/pest-plugin-arch": "^4.0",
+                "pestphp/pest-plugin-laravel": "^4.0",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan-deprecation-rules": "^2.0",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "spatie/laravel-ray": "^1.35"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Caresome\\FilamentAuthDesigner\\AuthDesignerServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Caresome\\FilamentAuthDesigner\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Caresome",
+                    "email": "dev@caresome.app",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Transform Filament's default auth pages into stunning, brand-ready experiences",
+            "homepage": "https://github.com/caresome/filament-auth-designer",
+            "keywords": [
+                "Authentication",
+                "auth-designer",
+                "auth-pages",
+                "caresome",
+                "filament",
+                "filament-plugin",
+                "laravel"
+            ],
+            "support": {
+                "issues": "https://github.com/caresome/filament-auth-designer/issues",
+                "source": "https://github.com/caresome/filament-auth-designer/tree/v1.0.0"
+            },
+            "time": "2025-10-12T09:55:29+00:00"
         },
         {
             "name": "chillerlan/php-qrcode",
@@ -987,6 +1061,117 @@
                 }
             ],
             "time": "2025-03-06T22:45:56+00:00"
+        },
+        {
+            "name": "filafly/brisk",
+            "version": "v1.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/filafly/brisk.git",
+                "reference": "7b020cf8f9d3e0dcb95271f3d28e612fe7c0d448"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/filafly/brisk/zipball/7b020cf8f9d3e0dcb95271f3d28e612fe7c0d448",
+                "reference": "7b020cf8f9d3e0dcb95271f3d28e612fe7c0d448",
+                "shasum": ""
+            },
+            "require": {
+                "filafly/theme-core": "^0.1.0",
+                "filament/filament": "^4.0",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.22",
+                "phpunit/phpunit": "^12.3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Filafly\\Themes\\Brisk\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "proprietary"
+            ],
+            "authors": [
+                {
+                    "name": "Nolan Nordlund",
+                    "email": "nolan@filafly.com",
+                    "homepage": "https://www.filafly.com/",
+                    "role": "Developer"
+                }
+            ],
+            "description": "A simple, friendly theme for Filament.",
+            "homepage": "https://filafly.com/themes/brisk",
+            "keywords": [
+                "Simple",
+                "brisk",
+                "filament",
+                "friendly",
+                "laravel",
+                "theme"
+            ],
+            "support": {
+                "issues": "https://github.com/filafly/brisk/issues",
+                "source": "https://github.com/filafly/brisk/tree/v1.0.1"
+            },
+            "time": "2025-08-04T20:59:26+00:00"
+        },
+        {
+            "name": "filafly/theme-core",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/filafly/theme-core.git",
+                "reference": "7f7c7283d251bd3e3033c6fec440ecf3dbdd68ae"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/filafly/theme-core/zipball/7f7c7283d251bd3e3033c6fec440ecf3dbdd68ae",
+                "reference": "7f7c7283d251bd3e3033c6fec440ecf3dbdd68ae",
+                "shasum": ""
+            },
+            "require": {
+                "filament/filament": "^4.0",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.22"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Filafly\\Themes\\Core\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "proprietary"
+            ],
+            "authors": [
+                {
+                    "name": "Nolan Nordlund",
+                    "email": "nolan@filafly.com",
+                    "homepage": "https://www.filafly.com/",
+                    "role": "Developer"
+                }
+            ],
+            "description": "An extendable theme class accelerating development of Filament themes.",
+            "homepage": "https://filafly.com/",
+            "keywords": [
+                "extendable",
+                "filament",
+                "laravel",
+                "template",
+                "theme"
+            ],
+            "support": {
+                "issues": "https://github.com/filafly/theme-core/issues",
+                "source": "https://github.com/filafly/theme-core/tree/v0.1.0"
+            },
+            "time": "2025-06-30T17:18:49+00:00"
         },
         {
             "name": "filament/actions",
