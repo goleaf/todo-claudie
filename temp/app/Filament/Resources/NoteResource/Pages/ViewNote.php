@@ -25,3 +25,4 @@ class ViewNote extends ViewRecord
         return $data;
     }
 }
+

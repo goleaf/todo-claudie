@@ -81,3 +81,4 @@ return [
     'reduced_eye_strain' => 'Reduced eye strain',
     'consistent_styling' => 'Consistent styling',
 ];
+

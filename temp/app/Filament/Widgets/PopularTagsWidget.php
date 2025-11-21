@@ -48,3 +48,4 @@ class PopularTagsWidget extends BaseWidget
             ->paginated(false);
     }
 }
+

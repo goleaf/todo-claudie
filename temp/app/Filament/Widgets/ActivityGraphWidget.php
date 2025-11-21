@@ -95,3 +95,4 @@ class ActivityGraphWidget extends ChartWidget
         ];
     }
 }
+

@@ -64,3 +64,4 @@ class RecentNotesWidget extends BaseWidget
             ->paginated(false);
     }
 }
+

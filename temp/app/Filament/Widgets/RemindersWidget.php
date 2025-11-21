@@ -62,3 +62,4 @@ class RemindersWidget extends BaseWidget
             ->emptyStateIcon('heroicon-o-bell-slash');
     }
 }
+

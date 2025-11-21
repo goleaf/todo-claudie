@@ -174,3 +174,4 @@ class LoginRequestTest extends TestCase
         $request->authenticate();
     }
 }
+

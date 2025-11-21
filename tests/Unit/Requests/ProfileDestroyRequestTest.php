@@ -127,3 +127,4 @@ class ProfileDestroyRequestTest extends TestCase
         $this->assertContains('current_password', $rules['password']);
     }
 }
+

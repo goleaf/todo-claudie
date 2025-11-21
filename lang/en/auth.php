@@ -33,3 +33,4 @@ return [
     'resend_verification_email' => 'Resend Verification Email',
     'log_out' => 'Log Out',
 ];
+

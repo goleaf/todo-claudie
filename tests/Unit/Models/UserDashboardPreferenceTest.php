@@ -92,3 +92,4 @@ class UserDashboardPreferenceTest extends TestCase
         $this->assertEquals(['widget1'], $preference->fresh()->hidden_widgets);
     }
 }
+

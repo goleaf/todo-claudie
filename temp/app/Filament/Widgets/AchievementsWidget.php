@@ -107,3 +107,4 @@ class AchievementsWidget extends Widget
         return $streak;
     }
 }
+

@@ -58,3 +58,4 @@ class TagSeeder extends Seeder
         }
     }
 }
+

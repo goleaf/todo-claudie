@@ -218,3 +218,4 @@ class HomeControllerTest extends TestCase
         $this->assertTrue($notes->first()->relationLoaded('tags'));
     }
 }
+

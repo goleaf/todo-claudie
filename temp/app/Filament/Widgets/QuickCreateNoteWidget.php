@@ -82,3 +82,4 @@ class QuickCreateNoteWidget extends Widget
             ->send();
     }
 }
+

@@ -215,3 +215,4 @@ class NoteTest extends TestCase
         $this->assertNotNull($note->fresh()?->deleted_at);
     }
 }
+

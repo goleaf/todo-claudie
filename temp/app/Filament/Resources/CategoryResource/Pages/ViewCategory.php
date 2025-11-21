@@ -18,3 +18,4 @@ class ViewCategory extends ViewRecord
         ];
     }
 }
+

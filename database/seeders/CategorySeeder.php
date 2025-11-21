@@ -47,3 +47,4 @@ class CategorySeeder extends Seeder
         }
     }
 }
+

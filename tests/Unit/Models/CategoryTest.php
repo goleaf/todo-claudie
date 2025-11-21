@@ -87,3 +87,4 @@ class CategoryTest extends TestCase
         $this->assertInstanceOf(\Illuminate\Support\Carbon::class, $category->updated_at);
     }
 }
+

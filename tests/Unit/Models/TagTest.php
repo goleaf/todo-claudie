@@ -82,3 +82,4 @@ class TagTest extends TestCase
         $this->assertInstanceOf(\Illuminate\Support\Carbon::class, $tag->updated_at);
     }
 }
+

@@ -21,3 +21,4 @@ class CreateNote extends CreateRecord
         return $this->getResource()::getUrl('index');
     }
 }
+

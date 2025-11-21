@@ -70,3 +70,4 @@ When adding new documentation:
 **Framework**: Laravel 12 + Filament 4  
 **Last Updated**: November 21, 2025
 
+
