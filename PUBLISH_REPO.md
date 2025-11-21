@@ -27,8 +27,8 @@ git push -u origin main
 2. **Connect your local repository to GitHub:**
 
    ```bash
-   # Add the remote (replace YOUR_USERNAME with your GitHub username)
-   git remote add origin https://github.com/YOUR_USERNAME/todo-claudie.git
+   # Add the remote
+   git remote add origin https://github.com/goleaf/todo-claudie.git
    
    # Rename branch to main if needed (should already be main)
    git branch -M main
@@ -39,9 +39,9 @@ git push -u origin main
 
 ## Option 3: Using SSH (if you have SSH keys set up)
 
-```bash
-# Add SSH remote (replace YOUR_USERNAME with your GitHub username)
-git remote add origin git@github.com:YOUR_USERNAME/todo-claudie.git
+   ```bash
+   # Add SSH remote
+   git remote add origin git@github.com:goleaf/todo-claudie.git
 
 # Push to GitHub
 git push -u origin main
@@ -76,12 +76,12 @@ Once published, consider:
 ## Troubleshooting
 
 ### If you get "remote origin already exists":
-```bash
-# Remove existing remote
-git remote remove origin
+   ```bash
+   # Remove existing remote
+   git remote remove origin
 
-# Add new remote
-git remote add origin https://github.com/YOUR_USERNAME/todo-claudie.git
+   # Add new remote
+   git remote add origin https://github.com/goleaf/todo-claudie.git
 ```
 
 ### If push is rejected:

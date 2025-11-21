@@ -6,6 +6,10 @@ This directory contains all project documentation and completion reports.
 
 - **[START_HERE.md](START_HERE.md)** - Project overview and getting started guide
 
+## Documentation Organization
+
+- **[DOCUMENTATION_REORGANIZATION.md](DOCUMENTATION_REORGANIZATION.md)** - How this documentation is organized
+
 ## Project Management
 
 - **[tasks.md](tasks.md)** - Current tasks and todo items
